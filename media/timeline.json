@@ -1,0 +1,116 @@
+{
+  "total": 96.456,
+  "scenes": {
+    "s1": 0.0,
+    "s2": 10.064,
+    "s3": 22.456,
+    "s4": 37.456,
+    "s5": 52.456,
+    "s6": 69.456,
+    "s7": 90.456
+  },
+  "audio": [
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/00.mp3",
+      "text": "Every shift change, the most important information on the line is a ten-minute conversation.",
+      "start": 0.495,
+      "end": 6.087
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/01.mp3",
+      "text": "Then it's gone.",
+      "start": 6.687,
+      "end": 8.559
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/02.mp3",
+      "text": "Relay is a handover system for technicians who work rotating shifts.",
+      "start": 10.559,
+      "end": 14.783
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/03.mp3",
+      "text": "It turns a shift's shorthand notes into a brief the next person actually reads.",
+      "start": 15.383,
+      "end": 20.951
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/04.mp3",
+      "text": "Write it the way you would say it.",
+      "start": 22.951,
+      "end": 24.823
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/05.mp3",
+      "text": "Relay picks up the equipment, the station, the defect and the severity as you type.",
+      "start": 25.423,
+      "end": 31.111
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/06.mp3",
+      "text": "On the device, so it works where the plant network doesn't.",
+      "start": 31.711,
+      "end": 34.855
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/07.mp3",
+      "text": "The brief ranks every open item by severity, repeat count, and how many shift changes it survived.",
+      "start": 37.951,
+      "end": 44.599
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/08.mp3",
+      "text": "The top four become the first ten minutes.",
+      "start": 45.199,
+      "end": 47.743
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/09.mp3",
+      "text": "One click copies it into the group chat.",
+      "start": 48.343,
+      "end": 50.551
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/10.mp3",
+      "text": "The recurrence radar finds the failures that keep coming back, even under different wording.",
+      "start": 52.951,
+      "end": 58.423
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/11.mp3",
+      "text": "And it counts how often they were closed with a reset instead of a fix.",
+      "start": 59.023,
+      "end": 63.247
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/12.mp3",
+      "text": "Six notes, and four of them were temporary.",
+      "start": 63.847,
+      "end": 67.471
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/13.mp3",
+      "text": "Relay runs on AWS Amplify Gen 3: managed Postgres, email sign-in, and row level security.",
+      "start": 69.951,
+      "end": 78.015
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/14.mp3",
+      "text": "Every workspace is private by policy, not by application code.",
+      "start": 78.615,
+      "end": 83.247
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/15.mp3",
+      "text": "One command deploys it, and on the Basic plan it costs nothing.",
+      "start": 83.847,
+      "end": 88.095
+    },
+    {
+      "file": "/workspace/work/contests/2027-AWS-Amplify-Your-Ideas/media/tts/16.mp3",
+      "text": "Relay. The handover that survives the shift change.",
+      "start": 90.951,
+      "end": 94.959
+    }
+  ]
+}

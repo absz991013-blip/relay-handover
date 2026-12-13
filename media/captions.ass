@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Base,Pretendard,33,&H00FFFFFF,&H00FFFFFF,&H00000000,&H73000000,0,0,0,0,100,100,0.2,0,3,9,0,2,160,160,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:04.09,0:00:09.84,Base,,0,0,0,,Every shift change, the most important information on\Nthe line is a ten-minute conversation.
+Dialogue: 0,0:00:10.29,0:00:12.31,Base,,0,0,0,,Then it's gone.
+Dialogue: 0,0:00:14.16,0:00:18.53,Base,,0,0,0,,Relay is a handover system for technicians who work\Nrotating shifts.
+Dialogue: 0,0:00:18.98,0:00:24.70,Base,,0,0,0,,It turns a shift's shorthand notes into a brief the next\Nperson actually reads.
+Dialogue: 0,0:00:26.55,0:00:28.57,Base,,0,0,0,,Write it the way you would say it.
+Dialogue: 0,0:00:29.02,0:00:34.86,Base,,0,0,0,,Relay picks up the equipment, the station, the defect\Nand the severity as you type.
+Dialogue: 0,0:00:35.31,0:00:38.60,Base,,0,0,0,,On the device, so it works where the plant network\Ndoesn't.
+Dialogue: 0,0:00:41.55,0:00:48.35,Base,,0,0,0,,The brief ranks every open item by severity, repeat\Ncount, and how many shift changes it survived.
+Dialogue: 0,0:00:48.80,0:00:51.49,Base,,0,0,0,,The top four become the first ten minutes.
+Dialogue: 0,0:00:51.94,0:00:54.30,Base,,0,0,0,,One click copies it into the group chat.
+Dialogue: 0,0:00:56.55,0:01:02.17,Base,,0,0,0,,The recurrence radar finds the failures that keep coming\Nback, even under different wording.
+Dialogue: 0,0:01:02.62,0:01:07.00,Base,,0,0,0,,And it counts how often they were closed with a reset\Ninstead of a fix.
+Dialogue: 0,0:01:07.45,0:01:11.22,Base,,0,0,0,,Six notes, and four of them were temporary.
+Dialogue: 0,0:01:13.55,0:01:21.77,Base,,0,0,0,,Relay runs on AWS Amplify Gen 3: managed Postgres, email\Nsign-in, and row level security.
+Dialogue: 0,0:01:22.21,0:01:27.00,Base,,0,0,0,,Every workspace is private by policy, not by application\Ncode.
+Dialogue: 0,0:01:27.45,0:01:31.84,Base,,0,0,0,,One command deploys it, and on the Basic plan it costs\Nnothing.
+Dialogue: 0,0:01:34.55,0:01:38.71,Base,,0,0,0,,Relay. The handover that survives the shift change.
