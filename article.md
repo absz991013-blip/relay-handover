@@ -7,7 +7,7 @@ same problem: the ten minutes at shift change when one technician tells the next
 is still broken, and what to watch. That conversation is the most important knowledge transfer in
 the plant, and it is the least durable one. Relay turns it into something that survives the gate.
 
-**[Live app]** · **[GitHub repo]** · **[Demo video](https://youtu.be/ai1R470g7p4)**
+**[Live app]** · **[GitHub repo](https://github.com/absz991013-blip/relay-handover)** · **[Demo video](https://youtu.be/ai1R470g7p4)**
 
 ## What I built
 
