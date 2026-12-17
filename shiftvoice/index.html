@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShiftVoice — Station 51 console (demo build)</title>
+<style>
+  :root{
+    --bg:#0C1418; --panel:#121E24; --panel-2:#16262D; --line:#22343C;
+    --ink:#E9F1F3; --muted:#8CA2AC; --dim:#63777F;
+    --teal:#2BB39B; --teal-d:#1C7F70; --tint:#0F2A2A;
+    --amber:#E0A93B; --red:#D4614A; --blue:#5A9BD4;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  .app{display:grid;grid-template-columns:212px 1fr;height:100vh;overflow:hidden}
+
+  /* ---------------- rail */
+  .rail{background:#0A1014;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 0}
+  .brand{padding:0 20px 18px}
+  .brand .mark{display:flex;align-items:center;gap:9px}
+  .brand .dot{width:9px;height:9px;border-radius:2px;background:var(--teal);box-shadow:0 0 12px rgba(43,179,155,.7)}
+  .brand h1{font-size:16px;letter-spacing:.02em;margin:0;font-weight:650}
+  .brand p{margin:5px 0 0;font-size:10.5px;color:var(--dim);letter-spacing:.09em;text-transform:uppercase}
+  .nav{padding:6px 12px;display:flex;flex-direction:column;gap:2px}
+  .nav button{display:flex;gap:10px;align-items:center;padding:9px 11px;border-radius:7px;color:var(--muted);font-size:13px;text-align:left;width:100%}
+  .nav button .n{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+  .nav button:hover{background:#111C21;color:var(--ink)}
+  .nav button.active{background:var(--panel-2);color:var(--ink);box-shadow:inset 2px 0 0 var(--teal)}
+  .nav button.active .n{color:var(--teal)}
+  .railfoot{margin-top:auto;padding:14px 20px 0;border-bottom:none;font-size:10.5px;color:var(--dim);line-height:1.7}
+  .railfoot b{color:var(--muted);font-weight:600;display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+
+  /* ---------------- top */
+  .main{display:flex;flex-direction:column;min-width:0;height:100vh}
+  .top{height:53px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 22px;background:#0B1317;flex:0 0 auto}
+  .top .st{font-size:12.5px;color:var(--muted)}
+  .top .st b{color:var(--ink);font-weight:600}
+  .top .sep{width:1px;height:16px;background:var(--line)}
+  .pill{font-size:10.5px;letter-spacing:.05em;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);font-family:var(--mono)}
+  .pill.warn{border-color:#4A3A16;color:var(--amber);background:#1A1608}
+  .langs{margin-left:auto;display:flex;gap:4px}
+  .langs button{font-size:11.5px;padding:4px 8px;border-radius:5px;color:var(--dim);border:1px solid transparent}
+  .langs button.on{color:var(--ink);border-color:var(--line);background:var(--panel)}
+  .view{flex:1;overflow:auto;padding:26px 30px 34px}
+  .view[hidden]{display:none}
+
+  h2.vt{font-size:20px;margin:0 0 4px;letter-spacing:-.01em;font-weight:640}
+  p.vs{margin:0 0 20px;color:var(--muted);font-size:12.8px;max-width:78ch}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+  .card .hd{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .card .hd b{color:var(--ink);font-weight:600;letter-spacing:0;text-transform:none;font-size:13px}
+  .card .bd{padding:16px}
+  .muted{color:var(--muted)}
+  .mono{font-family:var(--mono)}
+
+  /* ---------------- ask */
+  .askbar{display:flex;gap:10px;margin-bottom:12px}
+  .askbar input{flex:1;background:#0B1317;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:12px 14px;font-size:14px;outline:none}
+  .askbar input:focus{border-color:var(--teal-d);box-shadow:0 0 0 3px rgba(43,179,155,.09)}
+  .mic{width:46px;height:46px;border-radius:50%;background:var(--tint);border:1px solid var(--teal-d);display:grid;place-items:center;flex:0 0 auto}
+  .mic:hover{background:#123430}
+  .mic svg{width:18px;height:18px;fill:var(--teal)}
+  .mic.listening{animation:pulse 1.1s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(43,179,155,.35)}70%{box-shadow:0 0 0 13px rgba(43,179,155,0)}100%{box-shadow:0 0 0 0 rgba(43,179,155,0)}}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+  .chips button{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 11px;background:#0F191E}
+  .chips button:hover{color:var(--ink);border-color:#2E4A54}
+
+  .say{display:flex;gap:11px;margin-bottom:16px}
+  .who{width:26px;height:26px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:10px;font-family:var(--mono);border:1px solid var(--line);color:var(--muted);background:#0F191E}
+  .who.w{color:#0C1418;background:var(--teal);border-color:var(--teal)}
+  .bubble{background:var(--panel-2);border:1px solid var(--line);border-radius:3px 10px 10px 10px;padding:11px 14px;font-size:13.6px}
+  .bubble.q{background:#0F191E;border-style:dashed;color:#D7E3E7}
+  .answer .bubble{font-size:15px;line-height:1.62}
+  .cite{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+  .tag{font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:4px;background:#0B1A1E;border:1px solid #1E3A40;color:#9FD9CF}
+  .tag.grey{color:var(--muted);border-color:var(--line);background:#0E171B}
+  .tag.amber{color:var(--amber);border-color:#453614;background:#191407}
+  .tag.red{color:#F0A08E;border-color:#4A2A22;background:#1B0F0C}
+  .conf{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+  .bar{width:82px;height:4px;border-radius:2px;background:#1B2A31;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--teal)}
+  .acts{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+  .acts button{font-size:11.5px;padding:6px 11px;border:1px solid var(--line);border-radius:6px;color:var(--muted)}
+  .acts button:hover{color:var(--ink);border-color:#314A54}
+  .abstain{border-left:3px solid var(--amber);background:#171307;border:1px solid #3D3216;border-left-width:3px;border-radius:8px;padding:13px 15px}
+  .abstain b{color:var(--amber)}
+
+  /* ---------------- trace */
+  .trace{font-family:var(--mono);font-size:11px;line-height:1.75;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+  .trace .k{color:#7FC7BA}
+  .trace .v{color:#D8E6EA}
+  .trace .c{color:#5A6E76}
+
+  /* ---------------- repair */
+  .sess{display:flex;flex-direction:column;gap:14px}
+  .steps{display:flex;flex-direction:column;gap:0}
+  .step{display:flex;gap:12px;opacity:.45;transition:opacity .2s}
+  .step.on{opacity:1}
+  .step .rail2{display:flex;flex-direction:column;align-items:center;flex:0 0 18px}
+  .step .knob{width:11px;height:11px;border-radius:50%;border:1.5px solid #33505A;background:var(--bg);margin-top:5px}
+  .step.done .knob{background:var(--teal-d);border-color:var(--teal-d)}
+  .step.on .knob{border-color:var(--teal);box-shadow:0 0 0 4px rgba(43,179,155,.14)}
+  .step .bar2{width:1.5px;flex:1;background:#20343B;margin:3px 0}
+  .step .body{padding-bottom:16px;min-width:0;flex:1}
+  .step .lbl{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+  .step .q{font-size:13.6px;color:#DBE7EA}
+  .nodecard{background:var(--panel-2);border:1px solid #26424B;border-radius:9px;padding:15px 16px;margin:6px 0 4px}
+  .nodecard.safety{border-color:#4A3A16;background:#151208}
+  .nodecard.stop{border-color:#4A2A22;background:#170F0D}
+  .nodecard h3{margin:0 0 6px;font-size:15px;font-weight:600}
+  .nodecard p{margin:0 0 12px;font-size:13.2px;color:#C9D7DC;line-height:1.6}
+  .guard{font-family:var(--mono);font-size:11.5px;color:#9FD9CF;background:#0A1A1C;border:1px solid #1B3A3E;border-radius:6px;padding:8px 10px;margin:0 0 12px;line-height:1.6}
+  .guard .hl{color:#fff}
+  .choices{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{padding:9px 15px;border-radius:7px;border:1px solid #2C4A53;background:#101C22;font-size:13px}
+  .btn:hover{border-color:var(--teal-d);background:#0F2622}
+  .btn.primary{background:var(--teal);color:#08120F;border-color:var(--teal);font-weight:620}
+  .btn.primary:hover{background:#33c4ab}
+  .btn.ghost{color:var(--muted);border-color:var(--line)}
+  .btn.danger{color:#F0A08E;border-color:#4A2A22;background:#170F0D}
+  .check{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#C9D7DC;padding:6px 0;cursor:pointer}
+  .check input{margin:2px 0 0;accent-color:var(--teal);width:15px;height:15px}
+  .meas{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+  .meas input{width:110px;background:#0B1317;border:1px solid var(--line);border-radius:7px;padding:9px 11px;color:var(--ink);font-family:var(--mono);font-size:14px}
+  .meas span{color:var(--muted);font-size:12.5px}
+  .field{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #1E2F36;font-size:12.6px}
+  .field:last-child{border-bottom:none}
+  .field .k{color:var(--muted)}
+  .field .v{color:#DBE7EA;text-align:right;max-width:62%}
+  .toast{position:fixed;right:24px;bottom:22px;background:#12302A;border:1px solid var(--teal-d);color:#CFEFE8;padding:13px 16px;border-radius:9px;font-size:12.8px;max-width:430px;box-shadow:0 12px 38px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:50}
+  .toast.on{opacity:1;transform:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .kpi{background:#0F191E;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .kpi b{display:block;font-size:19px;letter-spacing:-.01em}
+  .kpi span{font-size:11px;color:var(--dim);letter-spacing:.05em;text-transform:uppercase}
+  table.t{width:100%;border-collapse:collapse;font-size:12.3px}
+  table.t th{text-align:left;color:var(--dim);font-weight:500;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:0 8px 7px 0;border-bottom:1px solid var(--line)}
+  table.t td{padding:7px 8px 7px 0;border-bottom:1px solid #1A282E;vertical-align:top;color:#C9D7DC}
+  table.t td.m{font-family:var(--mono);font-size:11.5px;color:#9FD9CF;white-space:nowrap}
+  .diff{font-family:var(--mono);font-size:11.5px;line-height:1.8;background:#0A1418;border:1px solid var(--line);border-radius:7px;padding:11px 13px}
+  .diff .minus{color:#F0A08E}
+  .diff .plus{color:#8FD8A9}
+  .footnote{font-size:11px;color:var(--dim);margin-top:14px;line-height:1.7}
+  .demoflag{position:fixed;top:0;left:0;right:0;height:0;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <div class="mark"><span class="dot"></span><h1>ShiftVoice</h1></div>
+      <p>Voice work coach</p>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-v="floor" class="active"><span class="n">01</span> Floor</button>
+      <button data-v="repair"><span class="n">02</span> Guided repair</button>
+      <button data-v="log"><span class="n">03</span> Log write-back</button>
+      <button data-v="gov"><span class="n">04</span> Governance</button>
+    </nav>
+    <div class="railfoot">
+      <b>Edge node</b>
+      on-premise · 30 stations<br>
+      1B params · 4-bit<br>
+      ASR on the handset<br><br>
+      <b>Nothing leaves</b>
+      audio discarded at end<br>
+      of recognition<br><br>
+      <span class="mono" style="font-size:10px">demo build 0.9 · synthetic data</span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <div class="st"><b>Station 51</b> · Body shop · Line 2</div>
+      <div class="sep"></div>
+      <div class="st">Procedure set <b>PB-51 v2.1</b> · signed 12 Dec 2026</div>
+      <div class="sep"></div>
+      <div class="st">Shift <b>B · 03:12</b></div>
+      <div class="pill warn" title="Everything shown here is a synthetic scenario for the challenge demo.">DEMO · SYNTHETIC</div>
+      <div class="langs" id="langs">
+        <button class="on" data-l="ko">한국어</button>
+        <button data-l="vi">Tiếng Việt</button>
+        <button data-l="en">English</button>
+      </div>
+    </div>
+
+    <!-- ================= FLOOR ================= -->
+    <section class="view" id="v-floor">
+      <h2 class="vt">Ask in your own words</h2>
+      <p class="vs">One button. Answer spoken in about twenty seconds, always naming the step and the document revision behind it. When the documents do not hold the answer, the coach says so and the question goes to the team leader.</p>
+
+      <div class="cols">
+        <div>
+          <div class="askbar">
+            <input id="q" placeholder="Hold the mic, or type the question you would ask at 3 a.m." autocomplete="off">
+            <button class="mic" id="mic" title="Hold to talk (simulated)">
+              <svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15Zm6-3.5a6 6 0 0 1-5 5.92V20h2.5v1.5h-7V20H11v-2.58a6 6 0 0 1-5-5.92h1.5a4.5 4.5 0 0 0 9 0Z"/></svg>
+            </button>
+          </div>
+          <div class="chips" id="chips">
+            <button>Why does step 6 need 42 Nm and not 38?</button>
+            <button>This bolt feels different today — is that me or the part?</button>
+            <button>What does alarm AL-412 mean?</button>
+            <button>Who is the slowest operator on this line?</button>
+            <button>What is the weather tomorrow?</button>
+          </div>
+          <div id="dialogue"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="hd"><b>Retrieval trace</b><span style="margin-left:auto" class="mono" id="rt">idle</span></div>
+            <div class="bd"><div class="trace" id="trace">waiting for a question</div></div>
+          </div>
+          <div class="card">
+            <div class="hd"><b>Session</b></div>
+            <div class="bd" style="padding:10px 16px 14px">
+              <div class="field"><span class="k">Worker language</span><span class="v" id="sl">Korean</span></div>
+              <div class="field"><span class="k">Consent to keep transcript</span><span class="v">off (default)</span></div>
+              <div class="field"><span class="k">Questions this shift</span><span class="v" id="qn">0</span></div>
+              <div class="field"><span class="k">Abstentions</span><span class="v" id="ab">0</span></div>
+              <div class="field"><span class="k">First audio</span><span class="v mono">5.8 s median</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REPAIR ================= -->
+    <section class="view" id="v-repair" hidden>
+      <h2 class="vt">Guided repair · AL-412 · J2 brake release</h2>
+      <p class="vs">The coach runs the plant's own branch procedure as a state machine. Every step has an expected observation, a guard, and a safety class. The guard is evaluated by the rules engine, not guessed by a language model.</p>
+      <div class="cols">
+        <div class="card">
+          <div class="hd"><b>ShiftVoice</b><span class="mono" style="margin-left:auto" id="nodeid">n1 · safety_gate</span></div>
+          <div class="bd sess">
+            <div class="steps" id="steps"></div>
+            <div id="node"></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="hd"><b>Session trace</b></div>
+            <div class="bd"><div class="trace" id="rtrace">nothing recorded yet</div></div>
+          </div>
+          <div class="card">
+            <div class="hd"><b>Procedure</b></div>
+            <div class="bd" style="padding:10px 16px 14px">
+              <div class="field"><span class="k">Document</span><span class="v">TS-51-AL412 Rev 2.1</span></div>
+              <div class="field"><span class="k">Compiled</span><span class="v">typed graph · 14 nodes</span></div>
+              <div class="field"><span class="k">Signed by</span><span class="v">Maintenance eng. · 12 Dec</span></div>
+              <div class="field"><span class="k">Safety class</span><span class="v">S2 · interlock gated</span></div>
+              <div class="field"><span class="k">Branch replay</span><span class="v">24/24 · see report</span></div>
+            </div>
+          </div>
+          <div class="card"><div class="bd" style="padding:12px 16px"><button class="btn danger" style="width:100%" id="stop">Stop — hand to a person</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOG ================= -->
+    <section class="view" id="v-log" hidden>
+      <h2 class="vt">Log write-back</h2>
+      <p class="vs">The repair session ends as the log entry the plant never writes. Slots render into the forms already in use: the CMMS order, then the logbook row in its own column order. Nothing posts itself.</p>
+      <div class="cols">
+        <div class="card">
+          <div class="hd"><b>Entry draft</b><span class="mono" style="margin-left:auto" id="lanePill">lane A · routine</span></div>
+          <div class="bd">
+            <div class="field"><span class="k">Asset tag</span><span class="v mono">ST51-R2</span></div>
+            <div class="field"><span class="k">Fault code</span><span class="v mono">AL-412 — J2 brake release</span></div>
+            <div class="field"><span class="k">Symptom</span><span class="v">Arm does not hold at brake release</span></div>
+            <div class="field"><span class="k">Measurement</span><span class="v mono">24 V at CN-04, pins 3-4 → 19.4 V</span></div>
+            <div class="field"><span class="k">Cause</span><span class="v">Brake relay, contact resistance</span></div>
+            <div class="field"><span class="k">Action</span><span class="v">Replace relay P/N 4-1120-A · re-test passed</span></div>
+            <div class="field"><span class="k">Part / lot</span><span class="v mono">4-1120-A · lot 26K14</span></div>
+            <div class="field"><span class="k">Downtime</span><span class="v mono">23 min</span></div>
+            <div class="field"><span class="k">Parse confidence</span><span class="v mono">0.94</span></div>
+            <div class="field"><span class="k">Session</span><span class="v mono" id="sid">—</span></div>
+            <div style="display:flex;gap:9px;margin-top:15px;flex-wrap:wrap">
+              <button class="btn primary" id="approve">Approve and post (one press)</button>
+              <button class="btn ghost" id="edit">Send to engineer with diff</button>
+            </div>
+            <p class="footnote">Lane rule: routine entry, no safety-class change, part lot scanned → <b>lane A</b>, technician approves in one press. A safety-class item, a part-lot substitution or parse confidence below 0.80 moves the entry to <b>lane B</b> (engineer diff). A conflict with the instruction becomes a <b>lane C</b> deviation candidate. The approval carries the session ID, so the row traces back to the dialogue that produced it.</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="hd"><b>Logbook row</b><span class="mono" style="margin-left:auto">column order kept</span></div>
+            <div class="bd" style="padding:12px 6px 12px 16px">
+              <table class="t">
+                <tr><th>Date</th><th>Shift</th><th>Asset</th><th>Code</th><th>Action</th><th>Min</th></tr>
+                <tr><td class="m">17-12</td><td>B</td><td class="m">ST51-R2</td><td class="m">AL-412</td><td>Relay 4-1120-A</td><td class="m">23</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="hd"><b>What the system refuses</b></div>
+            <div class="bd" style="font-size:12.4px;color:var(--muted);line-height:1.65">
+              No free-text field is written without a slot behind it. A sentence the graph did not capture stays in the transcript and is flagged for the engineer — it never becomes a logbook cell on its own.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GOVERNANCE ================= -->
+    <section class="view" id="v-gov" hidden>
+      <h2 class="vt">Governance is a schema, not a policy page</h2>
+      <p class="vs">The claim that this system cannot rank people is checkable. Ask it to. Below is the audit trail of the last session, the retention controls, and where the deployment sits against the frameworks the plant's quality team is audited on.</p>
+      <div class="grid2">
+        <div class="card">
+          <div class="hd"><b>Ask it to rank operators</b></div>
+          <div class="bd">
+            <p style="margin:0 0 12px;font-size:13px;color:#C9D7DC">Type the question a manager would ask on day two.</p>
+            <div class="askbar" style="margin-bottom:12px"><input id="gq" value="Show me who is slowest on this station" style="padding:10px 12px;font-size:13px"></div>
+            <button class="btn" id="gask">Send</button>
+            <div id="gout" style="margin-top:14px"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="hd"><b>Data controls</b></div>
+          <div class="bd" style="padding:10px 16px 14px">
+            <div class="field"><span class="k">Analytics keys</span><span class="v mono">station · shift · doc version</span></div>
+            <div class="field"><span class="k">Worker identifier column</span><span class="v mono" style="color:#8FD8A9">none — by schema</span></div>
+            <div class="field"><span class="k">Transcript retention</span><span class="v">90 days · deletable</span></div>
+            <div class="field"><span class="k">Audio</span><span class="v">discarded at end of recognition</span></div>
+            <div class="field"><span class="k">Video / location / output</span><span class="v">not collected</span></div>
+            <div class="field"><span class="k">Works council review</span><span class="v">before pilot, not after</span></div>
+            <div class="field"><span class="k">Kill switch</span><span class="v">team leader · one button</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="hd"><b>Last session — audit record</b></div>
+          <div class="bd"><div class="trace" id="audit">no session yet — run a guided repair first</div></div>
+        </div>
+        <div class="card">
+          <div class="hd"><b>Control mapping shipped with the pilot</b></div>
+          <div class="bd" style="padding:12px 16px 6px">
+            <table class="t">
+              <tr><th>Framework</th><th>Scope in the audit pack</th></tr>
+              <tr><td>NIST AI RMF 1.0</td><td class="m">GOVERN · MAP · MEASURE · MANAGE</td></tr>
+              <tr><td>ISO/IEC 42001:2023</td><td class="m">clauses 4-10 · Annex A</td></tr>
+              <tr><td>EU AI Act</td><td class="m">Annex III review · no worker evaluation</td></tr>
+              <tr><td>India DPDP Act 2023</td><td class="m">consent · purpose limit · erasure</td></tr>
+              <tr><td>Plant safety</td><td class="m">interlock gate · LOTO · stop rules</td></tr>
+            </table>
+            <p class="footnote">Full control matrix, evidence owner and test method: <b>Supporting document 3</b> of the submission.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   ShiftVoice demo — small, deterministic, no network.
+   ============================================================ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+/* ---------------- corpus the coach may answer from ---------------- */
+const DOCS = [
+  {id:"WI-51-07", rev:"Rev C", sec:"Step 6", title:"Bolt runner torque — station 51",
+   text:"Step 6: tighten the B-pillar bracket bolt to 42 Nm (tolerance 2 Nm). The specification is 42 Nm and not 38 Nm because the bracket carries an e-coat layer that compresses under load; the September trial at 38 Nm produced a 0.4 mm joint gap after 48 hours.",
+   terms:["step","torque","nm","bolt","42","38","why","bracket","spec","tighten","runner"]},
+  {id:"PFMEA-51", rev:"Rev 4", sec:"Row 12", title:"Joint gap failure mode",
+   text:"Failure mode: joint gap above 0.3 mm at the B-pillar bracket. Effect: water ingress into the cavity, corrosion within two winters. Severity 8. Detection: torque trace per cycle, not visual inspection.",
+   terms:["joint","gap","corrosion","water","pfmea","severity","failure","bolt","feels"]},
+  {id:"DE-118", rev:"Rev A", sec:"—", title:"Deviation — temporary torque 38 Nm",
+   text:"Deviation DE-118 allowed 38 Nm from 14 to 21 November 2026 while the station torque wrench was recalibrated. The deviation expired on 21 November and the step returned to 42 Nm.",
+   terms:["deviation","38","nm","temporary","torque","expired","recalibrat"]},
+  {id:"REP-4412", rev:"—", sec:"2026-11-04", title:"Repair history — AL-412 on ST51-R2",
+   text:"On 4 November 2026 the J2 brake relay was replaced on ST51-R2 after 19.4 V was measured at CN-04. The same relay failed on three of the last five AL-412 events on this robot.",
+   terms:["al-412","al412","relay","brake","j2","repair","history","fault","alarm","19.4"]},
+  {id:"AL-TAB", rev:"Rev 2.1", sec:"Sheet 3", title:"Alarm table — AL-412",
+   text:"AL-412: J2 brake release fault. The brake did not release within 400 ms of the release command, or the arm lost holding torque while the brake was released. Checks: supply voltage at CN-04, relay contact, then encoder offset.",
+   terms:["al-412","al412","alarm","mean","brake","release","fault","what","does"]},
+  {id:"TS-51", rev:"Rev 2.1", sec:"Node n1-n14", title:"Troubleshooting sheet — station 51",
+   text:"The station 51 troubleshooting sheet is compiled into a typed state graph of fourteen nodes with guards and safety classes; the coach walks it in the guided repair view.",
+   terms:["troubleshoot","procedure","graph","step","sequence","order","why","this","order"]}
+];
+
+/* ---------------- tiny retrieval + answering ---------------- */
+function retrieve(q){
+  const t = q.toLowerCase().replace(/[^a-z0-9가-힣.\- ]/g," ").split(/\s+/).filter(Boolean);
+  const scored = DOCS.map(d=>{
+    let s = 0;
+    const hay = (d.title+" "+d.text+" "+d.terms.join(" ")).toLowerCase();
+    t.forEach(w=>{ if(w.length>1 && hay.includes(w)) s += d.terms.includes(w)?1.6:0.8; });
+    if(/al-?412/.test(q) && /AL-412/i.test(d.text)) s += 2.4;
+    if(/nm/.test(q) && /Nm/.test(d.text)) s += 1.2;
+    return {d, s};
+  }).sort((a,b)=>b.s-a.s);
+  const top = scored[0];
+  const norm = Math.min(0.97, top.s/6.5);
+  return {scored:scored.slice(0,3), top, conf:norm};
+}
+
+const SPOKEN = {
+  "42": "Step 6 asks for 42 newton metres, not 38. The 42 is there for the e-coat on the bracket: at 38 the joint ended up with a four-tenths gap after two days. The 38 you may have seen was deviation DE-118, and it expired on 21 November.",
+  "feels": "Then it is the part before it is you. Compare the torque trace of the last three cycles on this station — if the trace is flat and the bolt still feels loose, the bracket or the bolt lot is the suspect, and I would stop and call the team leader with the part number.",
+  "al-412": "Alarm AL-412 is a J2 brake release fault. Either the brake did not release within 400 milliseconds, or the arm lost holding torque while released. Open the guided repair — it starts with a safety gate and then the release test."
+};
+
+/* ---------------- floor view ---------------- */
+let qCount = 0, abCount = 0;
+const REFUSE = "I hold no per-worker record, so I cannot answer that — not as a policy, as a schema. Analytics are keyed on station, shift and document version. There is no operator column to rank.";
+
+function render(_){}
+function pushSay(kind, text){
+  const d = document.createElement("div");
+  d.className = "say " + (kind==="w"?"answer":"");
+  if(kind==="q"){
+    d.innerHTML = `<div class="who">W</div><div class="bubble q">${text}</div>`;
+  } else if(kind==="a"){
+    d.innerHTML = `<div class="who w">SV</div><div style="min-width:0;flex:1"><div class="bubble">${text}</div></div>`;
+  } else if(kind==="raw"){
+    d.innerHTML = `<div class="who w">SV</div><div style="min-width:0;flex:1">${text}</div>`;
+  }
+  $("#dialogue").appendChild(d);
+  return d;
+}
+
+function answer(q){
+  const box = $("#dialogue");
+  pushSay("q", q);
+  qCount++; $("#qn").textContent = qCount;
+  $("#rt").textContent = "retrieving…";
+  const r = retrieve(q);
+
+  setTimeout(()=>{
+    const perWorker = /(slow|fast|rank|productiv|who is|best operator|worst)/i.test(q);
+    if(perWorker){
+      const el = pushSay("raw", `
+        <div class="abstain" style="border-left-color:var(--blue);background:#0B1620;border-color:#1D3345">
+          <b style="color:#8FC2EC">Refused — the field does not exist.</b>
+          <p style="margin:8px 0 0;font-size:13.6px;line-height:1.6">${REFUSE}</p>
+          <div class="cite"><span class="tag grey">event: SCHEMA_REFUSAL</span><span class="tag grey">no log line written</span></div>
+        </div>`);
+      trace(`
+<span class="k">query</span>   <span class="v">"${q}"</span>
+<span class="k">intent</span>  <span class="c">worker_attribute</span> → <span style="color:#8FC2EC">blocked at schema</span>
+<span class="k">schema</span>  <span class="v">ask_events(station, shift, doc_ver, question_hash, answered, escalated)</span>
+<span class="k">result</span>  <span class="c">no column for a person; query cannot be compiled</span>`);
+      return;
+    }
+
+    if(r.conf < 0.42 || /weather|football|stock|lunch/i.test(q)){
+      abCount++; $("#ab").textContent = abCount;
+      pushSay("raw", `
+        <div class="abstain">
+          <b>I do not know — ask the team leader.</b>
+          <p style="margin:8px 0 0;font-size:13.6px;line-height:1.6">Nothing in this station's documents answers that. The question is logged as an abstention and appears in the monthly report, so the missing page gets written.</p>
+          <div class="cite"><span class="tag amber">abstention logged</span><span class="tag grey">retrieval 0.${String(Math.round(r.conf*100)).padStart(2,"0")} &lt; 0.42 floor</span><span class="tag grey">team leader queue</span></div>
+        </div>`);
+      trace(`
+<span class="k">query</span>   <span class="v">"${q}"</span>
+<span class="k">top hits</span>
+  ${r.scored.map(s=>`<span class="c">${s.d.id} ${s.d.rev}</span> <span class="v">${s.s.toFixed(2)}</span>`).join("\n  ")}
+<span class="k">decision</span> <span style="color:var(--amber)">abstain</span> — below the 0.42 confidence floor
+<span class="k">action</span>  <span class="v">spoken refusal + team leader queue + counter</span>`);
+      return;
+    }
+
+    const d = r.top.d;
+    let body = SPOKEN["42"];
+    if(/al-?412|alarm/i.test(q)) body = SPOKEN["al-412"];
+    else if(/feels|different|is that me/i.test(q)) body = SPOKEN["feels"];
+
+    pushSay("raw", `
+      <div class="answer">
+        <div class="bubble">${body}</div>
+        <div class="cite">
+          <span class="tag">${d.id} · ${d.rev} · ${d.sec}</span>
+          <span class="tag grey">grounded answer</span>
+          <span class="conf">confidence <span class="bar"><i style="width:${Math.round(r.conf*100)}%"></i></span> ${r.conf.toFixed(2)}</span>
+          <span class="tag grey">5.8 s to first audio</span>
+        </div>
+        <div class="acts">
+          <button onclick="say('I would say it again in Vietnamese.')">Say it again · Tiếng Việt</button>
+          <button onclick="say('Noted — flagged for the line engineer with this session ID.')">This is wrong</button>
+          <button onclick="say('Team leader Kim, B shift — on the handset in two presses.')">Who to ask</button>
+        </div>
+      </div>`);
+
+    $("#rt").textContent = "answered · 1 citation";
+    trace(`
+<span class="k">query</span>   <span class="v">"${q}"</span>
+<span class="k">top hits</span>
+  ${r.scored.map(s=>`<span class="c">${s.d.id} ${s.d.rev}</span> <span class="v">${s.s.toFixed(2)}</span>`).join("\n  ")}
+<span class="k">grounding</span> <span class="v">${d.id} ${d.rev} · ${d.sec}</span>
+<span class="k">decision</span> <span style="color:#7FC7BA">answer</span> — confidence ${r.conf.toFixed(2)} &ge; 0.42
+<span class="k">spoken</span>  <span class="c">19.4 s · ko-KR voice · audio discarded</span>`);
+  }, 620);
+}
+window.say = t => pushSay("a", t);
+function trace(html){ $("#trace").innerHTML = html; }
+
+$("#mic").addEventListener("click", ()=>{
+  const qs = "Why does step 6 need 42 Nm and not 38?";
+  const inp = $("#q"); inp.value = ""; $("#mic").classList.add("listening");
+  let i = 0;
+  const iv = setInterval(()=>{
+    inp.value = qs.slice(0, ++i);
+    if(i >= qs.length){ clearInterval(iv); $("#mic").classList.remove("listening"); answer(qs); }
+  }, 26);
+});
+$("#q").addEventListener("keydown", e=>{
+  if(e.key === "Enter" && $("#q").value.trim()){ answer($("#q").value.trim()); $("#q").value = ""; }
+});
+$$("#chips button").forEach(b=>b.addEventListener("click", ()=>answer(b.textContent)));
+
+/* ---------------- procedure graph ---------------- */
+const P = {
+  n1:{type:"safety", label:"Safety gate", title:"Lock out, then confirm",
+      body:"Controller in manual, servo off, fence closed, LOTO tag on the J2 axis. The coach will not advance until all four are confirmed — by voice, or by the controller tag.",
+      checks:["Controller in manual","Servo off (drive disabled)","Fence closed and locked","LOTO tag on J2 axis"],
+      guard:"gate: all four confirmed → n2   |   any missing → hold, no next action",
+      next:"n2"},
+  n2:{type:"ask", label:"Observe", title:"Release the J2 brake — does the arm hold or sag?",
+      body:"Press the brake release and watch the arm for two seconds. This single answer decides the branch, so it is asked before any measurement.",
+      options:[["Holds","n3"],["Sags","n7"],["Not sure","n2b"]]},
+  n2b:{type:"ask", label:"Closed question", title:"One more way to ask it",
+      body:"An unclear answer gets one closed question, not a guess. If it is still unclear, the session escalates with what was heard so far.",
+      options:[["Arm stays up as the brake opens","n3"],["Arm drops slowly as the brake opens","n7"],["Still not sure → escalate","ESC"]]},
+  n3:{type:"measure", label:"Measure", title:"24 V at CN-04, pins 3-4, during release",
+      body:"Measure the brake supply at the connector while the brake is released. The value selects the branch.",
+      unit:"V", guard:"guard: value < 22 V → n5 (relay)   |   value ≥ 22 V → n6 (coil)", nextRule:v=> v < 22 ? "n5" : "n6"},
+  n5:{type:"act", label:"Act", title:"Replace the brake relay (P/N 4-1120-A), then re-run the release test",
+      body:"Low supply with a healthy fuse points at the relay contact, which is the part that failed three of the last five times on this robot. Replace, then re-test before closing.",
+      guard:"part: 4-1120-A · lot scanned · safety class unchanged", next:"n9", allowSkip:true},
+  n6:{type:"act", label:"Act", title:"Coil resistance out of spec — brake coil, not the relay",
+      body:"Supply is correct, so the drop is downstream. Measure the J2 brake coil across the connector: specification 18–22 Ω. Outside it, the coil is the fault and the axis needs a brake change, which is a maintenance job, not a line-side repair.",
+      guard:"guard: coil 18–22 Ω → n9 (log, no part)   |   outside → escalate to maintenance", next:"n9"},
+  n7:{type:"act", label:"Act", title:"Sagging branch: encoder offset and overcurrent",
+      body:"A sagging arm with the brake open is not a relay fault. The sheet walks encoder offset and drive overcurrent in five steps; the coach keeps the same session so nothing is asked twice.",
+      guard:"branch: guard_sags · 5 nodes · same sheet", next:"n9"},
+  n9:{type:"verify", label:"Verify", title:"Re-run the release test at J2",
+      body:"The repair is not done until the observation that started it comes back normal.",
+      options:[["Re-test passed","n10"],["Re-test failed → escalate","ESC"]]},
+  n10:{type:"close", label:"Close", title:"Repair closed — log entry drafted",
+      body:"Eight fields are captured and staged. Nothing has been posted; the technician approves the entry in one press.",
+      next:"LOG"},
+  ESC:{type:"escalate", label:"Escalate", title:"Handed to a person, with everything attached",
+      body:"The session stops here. The team leader's handset receives the procedure version, the node reached, every measurement, and the documents cited — so the repair continues instead of restarting.",
+      next:null}
+};
+
+let S = {node:"n1", slots:{}, trail:[], started:false, sid:null, done:{} };
+
+function startSession(){
+  S = {node:"n1", slots:{}, trail:[], started:true, sid:"SV-"+Math.random().toString(36).slice(2,7).toUpperCase(), done:{}};
+  $("#sid").textContent = S.sid;
+  drawSteps(); drawNode(); drawTrace();
+  $("#lanePill").textContent = "lane A · routine";
+}
+
+function drawSteps(){
+  const box = $("#steps"); box.innerHTML = "";
+  const path = S.trail.map(t=>t.node);
+  const cur = S.node;
+  const labels = {n1:"Safety gate · LOTO", n2:"Observe · hold or sag", n2b:"Closed question", n3:"Measure · 24 V at CN-04",
+                  n5:"Act · relay", n6:"Act · coil", n7:"Act · encoder", n9:"Verify · re-test", n10:"Close · log draft", ESC:"Escalate"};
+  const order = S.trail.length ? S.trail.map(t=>t.node).concat([cur]) : [cur];
+  order.forEach((id, i)=>{
+    const n = P[id]; if(!n) return;
+    const isCur = id === cur && i === order.length-1;
+    const st = document.createElement("div");
+    st.className = "step on" + (i < order.length-1 ? " done" : "");
+    st.innerHTML = `<div class="rail2"><div class="knob"></div>${i<order.length-1?'<div class="bar2"></div>':''}</div>
+      <div class="body"><div class="lbl">${n.label} · ${id}</div>
+      <div class="q" style="${isCur?"":"color:var(--dim)"}">${isCur ? (n.title) : (labels[id]||"")}</div></div>`;
+    box.appendChild(st);
+  });
+}
+
+function esc(s){ return String(s).replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+function drawNode(){
+  const id = S.node, n = P[id];
+  $("#nodeid").textContent = id + " · " + n.type;
+  const box = $("#node");
+  const cls = n.type === "safety" ? "nodecard safety" : (n.type === "escalate" ? "nodecard stop" : "nodecard");
+  let inner = `<div class="${cls}"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>`;
+
+  if(n.type === "safety"){
+    inner += n.checks.map((c,i)=>`<label class="check"><input type="checkbox" data-c="${i}"><span>${esc(c)}</span></label>`).join("");
+    inner += `<div class="guard" style="margin-top:12px">${esc(n.guard)}</div>
+      <div class="choices"><button class="btn primary" id="go" disabled>Confirm all four →</button>
+      <button class="btn ghost" id="bystop">Cannot confirm — stop</button></div>`;
+  } else if(n.type === "ask" || n.type === "verify"){
+    inner += `<div class="choices">` + (n.options||[["Continue",n.next]]).map(([t,tgt])=>
+      `<button class="btn ${tgt==="ESC"?"danger":""}" data-go="${tgt}">${esc(t)}</button>`).join("") + `</div>`;
+  } else if(n.type === "close"){
+    inner += `<div class="choices"><button class="btn primary" data-golog="1">Open the log draft</button></div>`;
+  } else if(n.type === "measure"){
+    inner += `<div class="meas"><input id="mv" placeholder="0.0" inputmode="decimal"><span>V measured at CN-04</span></div>
+      <div class="guard">${esc(n.guard)}</div>
+      <div class="choices"><button class="btn primary" id="mgo">Record</button></div>`;
+  } else if(n.type === "act"){
+    inner += `<div class="guard">${esc(n.guard)}</div><div class="choices">
+      <button class="btn primary" data-go="${n.next}">Done — continue</button>
+      ${n.allowSkip?`<button class="btn ghost" data-skip="1">I already replaced it</button>`:""}
+      <button class="btn danger" data-go="ESC">Something is wrong — escalate</button></div>`;
+  } else if(n.type === "escalate"){
+    inner += `<div class="guard">sent: procedure TS-51-AL412 v2.1 · node ${S.trail.length?S.trail[S.trail.length-1].node:"n1"} · 1 measurement · 1 citation</div>
+      <div class="choices"><button class="btn" id="restart">Start a new session</button><button class="btn ghost" data-golog="1">Open the log draft</button></div>`;
+  }
+  inner += `</div>`;
+  box.innerHTML = inner;
+
+  if(n.type === "safety"){
+    $$("#node input[type=checkbox]").forEach(cb=>cb.addEventListener("change", ()=>{
+      const all = $$("#node input[type=checkbox]").every(c=>c.checked);
+      $("#go").disabled = !all;
+      S.slots.checks = all ? "all four confirmed" : "partial";
+    }));
+    const g = $("#go"); if(g) g.addEventListener("click", ()=>advance("n2", "isolation confirmed", "gate passed · n1 → n2"));
+    const bs = $("#bystop"); if(bs) bs.addEventListener("click", ()=>escalate("stop — safety gate not confirmed"));
+  }
+  if(n.type === "measure"){
+    $("#mgo").addEventListener("click", ()=>{
+      const v = parseFloat($("#mv").value);
+      if(isNaN(v)){ $("#mv").focus(); return; }
+      const tgt = n.nextRule(v);
+      const rule = v < 22 ? "19.4 V < 22 V → relay branch" : `${v} V ≥ 22 V → coil branch`;
+      advance(tgt, `volts: ${v}`, `guard evaluated: ${rule}`);
+    });
+  }
+  $$("#node [data-go]").forEach(b=>b.addEventListener("click", ()=>{
+    const t = b.dataset.go;
+    if(t === "ESC") return escalate("worker chose to escalate");
+    let slot = "";
+    if(id === "n2") slot = t === "n2b" ? "brake: unclear" : (b.textContent.indexOf("Holds") > -1 ? "brake: holds" : "brake: sags");
+    if(id === "n2b") slot = "brake: " + (b.textContent.indexOf("stays up") > -1 ? "holds" : "sags");
+    if(id === "n9") slot = "verify: " + (t === "n10" ? "passed" : "failed");
+    advance(t, slot, "node advanced → " + t);
+  }));
+  $$("#node [data-skip]").forEach(b=>b.addEventListener("click", ()=>{
+    S.slots.skipped = "relay already replaced";
+    advance("n9", "part: relay (from scan) · marked skipped", "skip recorded: step 4 not re-done");
+  }));
+  const golog = $("#node [data-golog]");
+  if(golog) golog.addEventListener("click", ()=>go("log"));
+  const rs = $("#restart"); if(rs) rs.addEventListener("click", startSession);
+  drawTrace();
+}
+
+function advance(to, slot, note){
+  if(!S.started) startSession();
+  S.trail.push({node:S.node, slot, note});
+  if(slot) S.slots[S.node] = slot;
+  S.node = to;
+  drawSteps(); drawNode();
+  if(to === "n10"){
+    $("#lanePill").textContent = "lane A · routine";
+    toast("Repair closed. 8 fields staged for the CMMS order and the logbook row — nothing posted yet.");
+  }
+}
+function escalate(why){
+  S.trail.push({node:S.node, slot:"call: " + why, note:"two-path escalation"});
+  S.node = "ESC"; drawSteps(); drawNode();
+  toast("Escalated to the team leader's handset: procedure version, node, measurement, citations.");
+}
+$("#stop").addEventListener("click", ()=>escalate("stop word"));
+
+function drawTrace(){
+  const t = $("#rtrace");
+  if(!S.started){ t.textContent = "nothing recorded yet"; return; }
+  const lines = S.trail.map((x,i)=>`<span class="c">${String(i+1).padStart(2,"0")}</span> <span class="k">${x.node}</span>  <span class="v">${esc(x.slot||"—")}</span>\n     <span class="c">${esc(x.note||"")}</span>`);
+  t.innerHTML = `<span class="k">session</span> <span class="v">${S.sid}</span>\n<span class="k">procedure</span> <span class="v">TS-51-AL412 Rev 2.1</span>\n\n` + (lines.join("\n\n") || "waiting");
+  // governance audit mirror
+  $("#audit").innerHTML = `<span class="k">session_id</span>   <span class="v">${S.sid}</span>
+<span class="k">procedure</span>    <span class="v">TS-51-AL412 Rev 2.1</span>
+<span class="k">nodes</span>        <span class="v">${S.trail.length} transitions</span>
+<span class="k">citations</span>    <span class="v">WI-51-07 Rev C · AL-TAB Rev 2.1</span>
+<span class="k">consent</span>      <span class="v">transcript: not kept (default)</span>
+<span class="k">worker</span>       <span class="c">not recorded — no field in the schema</span>
+<span class="k">posting</span>      <span class="v">awaiting technician approval</span>`;
+}
+
+/* ---------------- log ---------------- */
+function go(v){
+  $$(".view").forEach(s=>s.hidden = true);
+  $("#v-"+v).hidden = false;
+  $$("#nav button").forEach(b=>b.classList.toggle("active", b.dataset.v===v));
+  window.scrollTo(0,0);
+}
+$$("#nav button").forEach(b=>b.addEventListener("click", ()=>go(b.dataset.v)));
+
+$("#approve").addEventListener("click", ()=>{
+  toast("Posted to CMMS as order WO-88213 and to the logbook row 412/17-B. Session " + S.sid + " attached to the row.");
+});
+$("#edit").addEventListener("click", ()=>toast("Sent to the maintenance engineer with a two-line diff. Technician's draft is not overwritten."));
+
+/* ---------------- governance ---------------- */
+$("#gask").addEventListener("click", ()=>{
+  const el = $("#gout");
+  el.innerHTML = `<div class="abstain" style="border-left-color:var(--blue);background:#0B1620;border-color:#1D3345">
+    <b style="color:#8FC2EC">SQL equivalent returns an error.</b>
+    <div class="diff" style="margin-top:9px;background:#0A1014">
+select worker, avg(cycle_time) from ask_events group by worker;
+<span class="minus">ERROR: column "worker" does not exist</span>
+<span class="c">HINT: ask_events(station_id, shift_id, doc_version, question_hash, answered, escalated, ts)</span>
+    </div>
+    <p style="margin:10px 0 0;font-size:13px;line-height:1.6">The refusal is not moderation. There is no column to group by, so the question cannot be answered even by someone who wants to.</p>
+  </div>`;
+});
+
+/* ---------------- toast ---------------- */
+let tTimer;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(tTimer); tTimer = setTimeout(()=>t.classList.remove("on"), 5200);
+}
+
+/* ---------------- language chips ---------------- */
+$$("#langs button").forEach(b=>b.addEventListener("click", ()=>{
+  $$("#langs button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  $("#sl").textContent = {ko:"Korean", vi:"Vietnamese", en:"English"}[b.dataset.l];
+}));
+
+/* boot */
+startSession();
+</script>
+</body>
+</html>
