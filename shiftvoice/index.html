@@ -141,7 +141,7 @@
   .meas{display:flex;gap:8px;align-items:center;margin-bottom:12px}
   .meas input{width:110px;background:#0B1317;border:1px solid var(--line);border-radius:7px;padding:9px 11px;color:var(--ink);font-family:var(--mono);font-size:14px}
   .meas span{color:var(--muted);font-size:12.5px}
-  .field{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #1E2F36;font-size:12.6px}
+  .field{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #1E2F36;font-size:12.6px;max-width:660px}
   .field:last-child{border-bottom:none}
   .field .k{color:var(--muted)}
   .field .v{color:#DBE7EA;text-align:right;max-width:62%}
@@ -627,7 +627,7 @@ function drawNode(){
       <div class="choices"><button class="btn primary" id="mgo">Record</button></div>`;
   } else if(n.type === "act"){
     inner += `<div class="guard">${esc(n.guard)}</div><div class="choices">
-      <button class="btn primary" data-go="${n.next}">Done — continue</button>
+      <button class="btn primary" data-go="${n.next}" data-slot="action: ${id === "n5" ? "relay 4-1120-A replaced" : (id === "n6" ? "coil measured, in spec" : "encoder offset checked")}">Done — continue</button>
       ${n.allowSkip?`<button class="btn ghost" data-skip="1">I already replaced it</button>`:""}
       <button class="btn danger" data-go="ESC">Something is wrong — escalate</button></div>`;
   } else if(n.type === "escalate"){
@@ -658,7 +658,7 @@ function drawNode(){
   $$("#node [data-go]").forEach(b=>b.addEventListener("click", ()=>{
     const t = b.dataset.go;
     if(t === "ESC") return escalate("worker chose to escalate");
-    let slot = "";
+    let slot = b.dataset.slot || "";
     if(id === "n2") slot = t === "n2b" ? "brake: unclear" : (b.textContent.indexOf("Holds") > -1 ? "brake: holds" : "brake: sags");
     if(id === "n2b") slot = "brake: " + (b.textContent.indexOf("stays up") > -1 ? "holds" : "sags");
     if(id === "n9") slot = "verify: " + (t === "n10" ? "passed" : "failed");
