@@ -17,7 +17,7 @@
   body{
     background:var(--bg); color:var(--ink);
     font-family:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-    font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+    font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
   }
   button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   .app{display:grid;grid-template-columns:212px 1fr;height:100vh;overflow:hidden}
@@ -51,10 +51,16 @@
   .langs button.on{color:var(--ink);border-color:var(--line);background:var(--panel)}
   .view{flex:1;overflow:auto;padding:26px 30px 34px}
   .view[hidden]{display:none}
+  .view > h2.vt, .view > p.vs, .view > .cols, .view > .grid2, .view > .strip{max-width:1340px;margin-inline:auto}
 
   h2.vt{font-size:20px;margin:0 0 4px;letter-spacing:-.01em;font-weight:640}
   p.vs{margin:0 0 20px;color:var(--muted);font-size:12.8px;max-width:78ch}
-  .cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+  @media (max-width:1080px){ .app{grid-template-columns:1fr} .rail{display:none} .cols{grid-template-columns:1fr} }
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+  .strip .s{background:#0F191E;border:1px solid var(--line);border-radius:8px;padding:10px 13px}
+  .strip .s b{display:block;font-size:17px;letter-spacing:-.01em}
+  .strip .s span{font-size:10.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:10px}
   .card .hd{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
   .card .hd b{color:var(--ink);font-weight:600;letter-spacing:0;text-transform:none;font-size:13px}
@@ -78,7 +84,7 @@
   .say{display:flex;gap:11px;margin-bottom:16px}
   .who{width:26px;height:26px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:10px;font-family:var(--mono);border:1px solid var(--line);color:var(--muted);background:#0F191E}
   .who.w{color:#0C1418;background:var(--teal);border-color:var(--teal)}
-  .bubble{background:var(--panel-2);border:1px solid var(--line);border-radius:3px 10px 10px 10px;padding:11px 14px;font-size:13.6px}
+  .bubble{background:var(--panel-2);border:1px solid var(--line);border-radius:3px 10px 10px 10px;padding:11px 14px;font-size:13.6px;max-width:760px}
   .bubble.q{background:#0F191E;border-style:dashed;color:#D7E3E7}
   .answer .bubble{font-size:15px;line-height:1.62}
   .cite{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
@@ -114,7 +120,7 @@
   .step .body{padding-bottom:16px;min-width:0;flex:1}
   .step .lbl{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
   .step .q{font-size:13.6px;color:#DBE7EA}
-  .nodecard{background:var(--panel-2);border:1px solid #26424B;border-radius:9px;padding:15px 16px;margin:6px 0 4px}
+  .nodecard{background:var(--panel-2);border:1px solid #26424B;border-radius:9px;padding:15px 16px;margin:6px 0 4px;max-width:880px}
   .nodecard.safety{border-color:#4A3A16;background:#151208}
   .nodecard.stop{border-color:#4A2A22;background:#170F0D}
   .nodecard h3{margin:0 0 6px;font-size:15px;font-weight:600}
@@ -128,8 +134,10 @@
   .btn.primary:hover{background:#33c4ab}
   .btn.ghost{color:var(--muted);border-color:var(--line)}
   .btn.danger{color:#F0A08E;border-color:#4A2A22;background:#170F0D}
-  .check{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#C9D7DC;padding:6px 0;cursor:pointer}
-  .check input{margin:2px 0 0;accent-color:var(--teal);width:15px;height:15px}
+  .check{display:flex;align-items:flex-start;gap:10px;font-size:13.4px;color:#C9D7DC;padding:6px 0;cursor:pointer}
+  .check input{appearance:none;-webkit-appearance:none;margin:1px 0 0;width:17px;height:17px;border:1.5px solid #3E5B66;border-radius:4px;background:#0B1317;position:relative;flex:0 0 auto;cursor:pointer}
+  .check input:checked{background:var(--teal);border-color:var(--teal)}
+  .check input:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:4px;height:9px;border:solid #08120F;border-width:0 2px 2px 0;transform:rotate(42deg)}
   .meas{display:flex;gap:8px;align-items:center;margin-bottom:12px}
   .meas input{width:110px;background:#0B1317;border:1px solid var(--line);border-radius:7px;padding:9px 11px;color:var(--ink);font-family:var(--mono);font-size:14px}
   .meas span{color:var(--muted);font-size:12.5px}
@@ -198,6 +206,12 @@
     <section class="view" id="v-floor">
       <h2 class="vt">Ask in your own words</h2>
       <p class="vs">One button. Answer spoken in about twenty seconds, always naming the step and the document revision behind it. When the documents do not hold the answer, the coach says so and the question goes to the team leader.</p>
+      <div class="strip">
+        <div class="s"><b>41</b><span>questions this shift</span></div>
+        <div class="s"><b>3</b><span>abstentions · team leader</span></div>
+        <div class="s"><b>2</b><span>repairs closed</span></div>
+        <div class="s"><b>0</b><span>per-worker records</span></div>
+      </div>
 
       <div class="cols">
         <div>
@@ -577,11 +591,13 @@ function drawSteps(){
   order.forEach((id, i)=>{
     const n = P[id]; if(!n) return;
     const isCur = id === cur && i === order.length-1;
+    const rec = S.trail[i] || {};
     const st = document.createElement("div");
     st.className = "step on" + (i < order.length-1 ? " done" : "");
+    const line = isCur ? "<span style='color:var(--teal)'>now</span>" : esc(rec.slot || "recorded");
     st.innerHTML = `<div class="rail2"><div class="knob"></div>${i<order.length-1?'<div class="bar2"></div>':''}</div>
       <div class="body"><div class="lbl">${n.label} · ${id}</div>
-      <div class="q" style="${isCur?"":"color:var(--dim)"}">${isCur ? (n.title) : (labels[id]||"")}</div></div>`;
+      <div class="q" style="font-size:12.8px;${isCur?"":"color:var(--muted)"}">${line}</div></div>`;
     box.appendChild(st);
   });
 }
