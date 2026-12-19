@@ -169,7 +169,7 @@ export function readiness(entries) {
 /** One plain-text brief for the avatar (and for the group chat). */
 export function briefText(items) {
   if (!items.length) return 'No open items on the board. The line is clear.';
-  return items.map((it, i) => `${i === 0 ? 'First' : 'Next'}: ${it.title}`).join('. ') + '.';
+  return items.map((it, i) => `${i === 0 ? 'First' : 'Next'}: ${String(it.title || '').replace(/\.+$/, '')}`).join('. ') + '.';
 }
 
 // ---- Safety read-back -----------------------------------------------------------------
