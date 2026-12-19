@@ -11,14 +11,15 @@ export const SAMPLE_NOTES = [
     enteredShift: 3,
     minutesAgo: 420,
     source: { kind: 'sample', model: 'iris.5.glance' },
-    // Real Sign-Speak avatar output for this exact text (slg.3.md · v2-subject-1), generated 2026-12-19.
+    // Real Sign-Speak avatar output for this exact text (slg.3.md · v2-subject-1), generated 2026-12-19
+    // with the same publishable demo key the page uses (a key sees only the jobs it created).
     // "Play in ASL" reuses this job instead of spending credits again.
     asl: {
-      jobId: 'slggen_b78099af7f174124b753b225c0cb8b91',
+      jobId: 'slggen_a58875dc2977496b9c2db8df4d12bdf9',
       text: 'Press 4 light curtain fault. The guard is off and lockout is applied. Maintenance tagged it out at 2:10. Do not run Press 4 until Dana signs off.',
       model: 'slg.3.md',
       avatar: 'v2-subject-1',
-      durationSec: 11.05,
+      durationSec: 11.225,
     },
   },
   {
@@ -28,6 +29,13 @@ export const SAMPLE_NOTES = [
     enteredShift: 4,
     minutesAgo: 300,
     source: { kind: 'sample', model: 'iris.5.glance' },
+    asl: {
+      jobId: 'slggen_2818f16e28c64a38a02152dc7d0f2a45',
+      text: 'OP-210 torque readings are drifting high on three out of twenty parts. We checked the socket and it is worn. Replacement is on order.',
+      model: 'slg.3.md',
+      avatar: 'v2-subject-1',
+      durationSec: 9.5,
+    },
   },
   {
     id: 'sample-3',
@@ -36,6 +44,13 @@ export const SAMPLE_NOTES = [
     enteredShift: 4,
     minutesAgo: 240,
     source: { kind: 'sample', model: 'iris.5.glance' },
+    asl: {
+      jobId: 'slggen_52994386f49c457e863bb496041822cd',
+      text: 'Conveyor 2 is making a grinding noise near the drive. I greased the bearing and it is quieter for now. Keep watching it.',
+      model: 'slg.3.md',
+      avatar: 'v2-subject-1',
+      durationSec: 9.125,
+    },
   },
   {
     id: 'sample-4',
@@ -44,6 +59,13 @@ export const SAMPLE_NOTES = [
     enteredShift: 4,
     minutesAgo: 180,
     source: { kind: 'sample', model: 'iris.5.glance' },
+    asl: {
+      jobId: 'slggen_1988d47f3fbc4df4a12e62e601d24d27',
+      text: 'Night shift ran 412 units, nine short of target because of the Press 4 stop.',
+      model: 'slg.3.md',
+      avatar: 'v2-subject-1',
+      durationSec: 5.775,
+    },
   },
   {
     id: 'sample-5',
@@ -52,6 +74,13 @@ export const SAMPLE_NOTES = [
     enteredShift: 4,
     minutesAgo: 120,
     source: { kind: 'sample', model: 'iris.5.glance' },
+    asl: {
+      jobId: 'slggen_fd4b8eb6b7ce45beb012ab0dfea3cd5d',
+      text: 'Forklift charger 2 shows a ground fault. I tagged it out and moved the charger to bay 4. Fixed.',
+      model: 'slg.3.md',
+      avatar: 'v2-subject-1',
+      durationSec: 8.625,
+    },
   },
 ];
 
