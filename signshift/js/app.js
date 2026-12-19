@@ -165,7 +165,7 @@ function showView(view, { updateHash = true } = {}) {
   if (view === 'board') renderBoard();
   if (view === 'sign') renderSign();
   if (view === 'bridge') renderBridge();
-  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  window.scrollTo(0, 0);
 }
 
 function refresh() {
@@ -616,7 +616,7 @@ function renderSign() {
         <h2>1 · Capture</h2>
         <div class="video-wrap">
           <video id="sign-video" class="mirror" autoplay muted playsinline></video>
-          <div id="sign-video-placeholder" class="placeholder"><span>Camera is off.<br>Press <strong>Start signing</strong> to open a live Sign-Speak session.<br><small>The video goes only to Sign-Speak for recognition.</small></span></div>
+          ${s.live ? '' : `<div id="sign-video-placeholder" class="placeholder"><span>Camera is off.<br>Press <strong>Start signing</strong> to open a live Sign-Speak session.<br><small>The video goes only to Sign-Speak for recognition.</small></span></div>`}
           <span id="sign-video-status" class="video-status ${live === 'admitted' ? 'live' : ''}">${esc(statusText)}</span>
         </div>
         <div class="capture-controls">
@@ -755,6 +755,12 @@ async function startSignLive() {
       }
       if (st === 'error') {
         state.sign.error = detail && detail.error ? `${detail.error.code || 'error'} — ${detail.error.message || ''}` : 'Live session error';
+        const old = state.sign.live;
+        state.sign.live = null;
+        state.sign.liveStatus = 'error';
+        if (old) { try { old.hangup(); } catch { /* ignore */ } }
+        if (state.view === 'sign') renderSign();
+        return;
       }
       if ((st === 'ended' || st === 'closed' || st === 'channel_closed') && state.sign.live) {
         const old = state.sign.live;
@@ -879,7 +885,12 @@ async function runBatch({ kind, clip, blob, filename, model }) {
       return;
     }
     const c = client();
-    const onStage = (st) => { state.sign.stage = st === 'waiting' ? 'IRIS 5 is reading the clip' : st; if (state.view === 'sign') { const mt = $('#sign-meta'); if (mt) mt.textContent = signMetaText(state.sign); } };
+    const onStage = (st) => {
+      const label = (st === 'waiting' || st === 'queued' || st === 'in_progress' || st === 'translating') ? 'IRIS 5 is reading the clip'
+        : st === 'uploading' ? 'Uploading the clip to Sign-Speak' : st;
+      state.sign.stage = label;
+      if (state.view === 'sign') { const mt = $('#sign-meta'); if (mt) mt.textContent = signMetaText(state.sign); }
+    };
     let tr;
     if (kind === 'url') {
       const url = new URL(clip.file, CFG.assetBase).toString();
@@ -953,7 +964,7 @@ function renderBridge() {
         <h2>🤟 Deaf worker signs</h2>
         <div class="video-wrap">
           <video id="bridge-video" class="mirror" autoplay muted playsinline></video>
-          <div id="bridge-placeholder" class="placeholder"><span>Camera is off.</span></div>
+          ${b.live ? '' : '<div id="bridge-placeholder" class="placeholder"><span>Camera is off.</span></div>'}
           <span id="bridge-video-status" class="video-status ${live === 'admitted' ? 'live' : ''}">${esc(statusText)}</span>
         </div>
         <div class="capture-controls">
