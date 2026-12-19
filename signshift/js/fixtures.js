@@ -11,6 +11,15 @@ export const SAMPLE_NOTES = [
     enteredShift: 3,
     minutesAgo: 420,
     source: { kind: 'sample', model: 'iris.5.glance' },
+    // Real Sign-Speak avatar output for this exact text (slg.3.md · v2-subject-1), generated 2026-12-19.
+    // "Play in ASL" reuses this job instead of spending credits again.
+    asl: {
+      jobId: 'slggen_b78099af7f174124b753b225c0cb8b91',
+      text: 'Press 4 light curtain fault. The guard is off and lockout is applied. Maintenance tagged it out at 2:10. Do not run Press 4 until Dana signs off.',
+      model: 'slg.3.md',
+      avatar: 'v2-subject-1',
+      durationSec: 11.05,
+    },
   },
   {
     id: 'sample-2',
@@ -58,6 +67,15 @@ export const SAMPLE_CLIPS = [
     note: 'A real ASL clip from sign-speak.com/hackathon. IRIS 5 reads it in about 10 seconds.',
   },
   {
+    id: 'handover-avatar',
+    label: 'Avatar handover — Press 4 safety note, signed by the Sign-Speak avatar (slg.3)',
+    kind: 'url',
+    file: 'samples/handover-avatar.mp4',
+    model: 'iris.5.glance',
+    hint: 'Factory shift handover: Press 4 light curtain fault; guard off, lockout applied; do not run until Dana signs off',
+    note: 'Generated with Sign-Speak slg.3.md (avatar v2-subject-1, job slggen_b78099af7f174124b753b225c0cb8b91). IRIS 5 reads the avatar’s ASL back to English.',
+  },
+  {
     id: 'scripted-handover',
     label: 'Scripted sample — a Press 4 safety handover, no API call (works without a key)',
     kind: 'fixture',
@@ -79,7 +97,7 @@ export function buildSampleLedger(now = Date.now()) {
         ...rest,
         createdAt: new Date(now - minutesAgo * 60000).toISOString(),
         ack: null,
-        asl: null,
+        asl: rest.asl || null,
       };
     }),
   };
