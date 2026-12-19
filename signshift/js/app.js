@@ -504,6 +504,8 @@ async function startReadback(id) {
       setStatus(s === 'admitted' ? 'live' : s, s === 'admitted' ? 'live' : '');
       if (s === 'admitted') {
         try { session.startSigning(); state.readback.status = 'signing'; } catch { /* ignore */ }
+        const stopBtn = $('[data-action="rb-stop"]'); if (stopBtn) stopBtn.disabled = false;
+        const startBtn = $('[data-action="rb-start"]'); if (startBtn) startBtn.disabled = true;
       }
       if (s === 'error') { state.readback.error = 'Live session error'; }
     },
@@ -517,6 +519,9 @@ async function startReadback(id) {
         state.readback.interim = '';
         state.readback.match = readbackMatch(e, state.readback.final);
         state.readback.status = 'done';
+        state.readback.busy = false;
+        const stopBtn = $('[data-action="rb-stop"]'); if (stopBtn) stopBtn.disabled = true;
+        const startBtn = $('[data-action="rb-start"]'); if (startBtn) startBtn.disabled = false;
         const fi = $('#rb-final'); if (fi) fi.textContent = state.readback.final;
         const it = $('#rb-interim'); if (it) it.textContent = '';
         renderReadbackResult(e);
@@ -534,6 +539,7 @@ async function startReadback(id) {
     state.readback.error = errorText(err);
     setStatus('error');
     state.readback.busy = false;
+    const startBtn = $('[data-action="rb-start"]'); if (startBtn) startBtn.disabled = false;
     const el = $('#rb-error'); if (el) el.textContent = state.readback.error;
   }
 }
@@ -555,6 +561,7 @@ function renderReadbackResult(e) {
 async function stopReadback() {
   const s = state.readback.live;
   if (!s) return;
+  const stopBtn = $('[data-action="rb-stop"]'); if (stopBtn) stopBtn.disabled = true;
   try { s.stopSigning(); } catch { /* ignore */ }
   const st = $('#rb-video-status'); if (st) { st.textContent = 'reading…'; st.className = 'video-status'; }
 }
