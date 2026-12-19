@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SignShift — ASL-first shift handover</title>
+  <meta name="description" content="SignShift turns a Deaf technician's signed handover into a structured shift brief with Sign-Speak IRIS 5 — and hands the brief back in ASL." />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%A4%9F%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#board" data-action="go-board" aria-label="SignShift home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="36" height="36" role="img" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#ffc83d"/>
+          <path d="M14 31c-1-5 1-10 4-13 1-1 3 0 3 2v3c1-2 3-3 4-2s1 3 0 5c2-1 4 0 4 2 0 3-2 6-4 8-3 2-9 1-11-5z" fill="#0b1220"/>
+          <circle cx="33" cy="16" r="3" fill="#0b1220"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">SignShift</span>
+        <span class="brand-sub">ASL-first shift handover</span>
+      </span>
+    </a>
+
+    <div class="topbar-mid">
+      <span class="shift-chip" id="shift-chip">Line 3 · Assembly · Day shift</span>
+      <button class="btn ghost small" type="button" data-action="next-shift" title="Advance the shift: everything open is carried over one more shift">Next shift →</button>
+    </div>
+
+    <div class="topbar-right">
+      <button class="pill" id="api-pill" type="button" data-action="open-settings" aria-live="polite">Sample mode</button>
+      <button class="btn ghost small" type="button" data-action="open-settings" aria-label="Settings">⚙ Settings</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" data-view="board" id="tab-board" aria-controls="view-board" aria-selected="true">Handover board</button>
+    <button class="tab" role="tab" data-view="sign" id="tab-sign" aria-controls="view-sign" aria-selected="false">Sign a note</button>
+    <button class="tab" role="tab" data-view="bridge" id="tab-bridge" aria-controls="view-bridge" aria-selected="false">Live bridge</button>
+    <button class="tab" role="tab" data-view="about" id="tab-about" aria-controls="view-about" aria-selected="false">How it works</button>
+  </nav>
+
+  <div id="global-error" class="banner error" role="alert" hidden>
+    <span id="global-error-text"></span>
+    <button class="btn ghost small" type="button" data-action="dismiss-error">Dismiss</button>
+  </div>
+
+  <main id="main">
+    <section id="view-board" class="view" role="tabpanel" aria-labelledby="tab-board"></section>
+    <section id="view-sign" class="view" role="tabpanel" aria-labelledby="tab-sign" hidden></section>
+    <section id="view-bridge" class="view" role="tabpanel" aria-labelledby="tab-bridge" hidden></section>
+
+    <section id="view-about" class="view prose" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <p class="eyebrow">How it works</p>
+      <h1>The handover that works in sign.</h1>
+      <p class="lede">On a line that runs three shifts a day, the most important ten minutes of the day are a conversation at the gate. If you are Deaf, that conversation never reaches you. SignShift hands it over in your language — and records that you got it.</p>
+
+      <h2>What happens on the floor</h2>
+      <ol class="steps">
+        <li><strong>Sign your handover.</strong> The outgoing technician signs in ASL to the tablet. <em>IRIS 5</em> reads it live over WebRTC (<code>/realtime/client_secrets</code> → <code>/realtime/calls</code>, <code>slr.start</code>/<code>slr.stop</code>), or translates an uploaded clip in batch (<code>/files</code> → <code>/sign/translations</code>). SignShift then pulls out the equipment, the kind of issue (Safety · Quality · Info), the status and the action taken.</li>
+        <li><strong>The brief ranks itself.</strong> Safety first, then items carried over more shifts. The top four become <strong>First 10 minutes</strong>.</li>
+        <li><strong>Read it in ASL.</strong> One tap turns any item — or the whole brief — into a signing-avatar video (<code>/sign/generations</code>, <code>slg.3</code>) with English captions underneath. No English reading, no interpreter booking.</li>
+        <li><strong>Read-back.</strong> On a safety item the incoming worker signs it back. IRIS 5 transcribes the read-back and SignShift checks the key signs (equipment, hazard, action) against the item. Only then is the acknowledgement recorded — a real “did you understand?”, not a tick-box.</li>
+        <li><strong>Live bridge.</strong> For the quick back-and-forth with a hearing supervisor: one shared session carries ASL → English captions (<code>slr</code>) and speech → captions (<code>asr</code>). “Speak it” gives the signed words a voice (<code>/audio/speech</code>); “Sign it” shows the supervisor's words in ASL.</li>
+      </ol>
+
+      <h2>Why it matters</h2>
+      <ul class="facts">
+        <li>About <strong>12% of all US manufacturing workers</strong> have hearing difficulty, and about 1 in 5 noise-exposed tested manufacturing workers has a material hearing impairment that makes understanding speech hard (CDC/NIOSH, 2023–2024).</li>
+        <li>NIOSH notes that hearing loss is a safety hazard: workers who cannot hear or follow spoken directions struggle to work safely, and in manufacturing an audible alert is often the first sign of danger.</li>
+        <li>ASL is a language of its own, not English on the hands. Asking an ASL-first worker to read an English handover sheet is asking them to work in their second language, under time pressure, on a safety item.</li>
+        <li>Video remote interpreting is the gold standard for meetings — but it is booked, minute-priced, and not at the gate at 05:50 for ten minutes of handover.</li>
+      </ul>
+
+      <h2>What we do with your data</h2>
+      <p>SignShift has no server of its own. Your ledger lives in this browser's <code>localStorage</code>. A clip or a live session goes to Sign-Speak only for recognition; the browser sends it straight to <code>api.sign-speak.com</code>. Nothing is shared with your employer, and no worker is rated: the board records what is still open, not who said it.</p>
+
+      <h2>Accessibility</h2>
+      <ul class="facts">
+        <li>Everything works by keyboard; focus is always visible; buttons are at least 44&nbsp;px tall.</li>
+        <li>Transcripts are announced through <code>aria-live</code> regions; colour is never the only carrier of meaning (Safety / Quality / Info are also spelled out).</li>
+        <li>Contrast is ≥ 4.5:1; motion respects <code>prefers-reduced-motion</code>.</li>
+        <li>Every avatar video has the exact English text and its caption underneath.</li>
+      </ul>
+
+      <h2>Built for the IRIS 5 Hackathon</h2>
+      <p><strong>What is new:</strong> everything in SignShift — the ASL capture, the structurer, the ranking, the ASL brief, the read-back, the live bridge and this page — was written during the submission period (Dec 19–31, 2026) on the Sign-Speak API. <strong>What is reused:</strong> the handover-ledger idea and a small deterministic text parser from our earlier prototype <em>Relay</em> (an AWS hackathon entry, not part of this submission); the parser was rewritten here and all SignShift-specific logic is new. Sample shift data is labelled <span class="chip sev-info">SAMPLE</span> until you add your own notes.</p>
+
+      <h2>Limits we are honest about</h2>
+      <ul class="facts">
+        <li>IRIS 5 is an ASL recognition model: the worker signs ASL and the app writes English. It is not a certified interpreter and SignShift never presents it as one — for meetings, disciplinary talks or legal matters, book a qualified interpreter.</li>
+        <li>Recognition is not perfect. That is why safety items need a read-back, and why every note stays editable.</li>
+        <li>The free demo runs on a capped publishable key. If the quota is spent, the page says so and the sample data still works.</li>
+      </ul>
+
+      <p class="fineprint">Sign-Speak API docs · <a href="https://docs.sign-speak.com" rel="noopener">docs.sign-speak.com</a> · Code · <a href="https://github.com/absz991013-blip/relay-handover/tree/main/signshift" rel="noopener">github.com/absz991013-blip/relay-handover/signshift</a></p>
+    </section>
+  </main>
+
+  <dialog id="item-dialog" class="dialog" aria-labelledby="item-dialog-title"></dialog>
+
+  <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-title">
+    <form method="dialog" id="settings-form" class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="settings-title">Settings</h2>
+        <button class="btn ghost small" type="submit" value="close" aria-label="Close settings">✕</button>
+      </div>
+
+      <label class="field">
+        <span>Sign-Speak API key <small>(publishable <code>s8k_pk_…</code> or your own secret <code>s8k_sk_…</code>; kept only in this browser)</small></span>
+        <input type="password" id="set-key" placeholder="s8k_pk_… or s8k_sk_…" autocomplete="off" spellcheck="false" />
+      </label>
+
+      <div class="grid-2">
+        <label class="field"><span>IRIS 5 model (final text)</span>
+          <select id="set-model">
+            <option value="iris.5.glance">iris.5.glance — balanced</option>
+            <option value="iris.5.view">iris.5.view — more accurate, slower</option>
+            <option value="iris.5.gaze">iris.5.gaze — most accurate on long video</option>
+            <option value="iris.5.glimpse">iris.5.glimpse — fastest</option>
+          </select>
+        </label>
+        <label class="field"><span>Interim model (live captions while signing)</span>
+          <select id="set-interim">
+            <option value="iris.5.glimpse">iris.5.glimpse</option>
+            <option value="iris.5.glance">iris.5.glance</option>
+            <option value="iris.5.view">iris.5.view</option>
+          </select>
+        </label>
+        <label class="field"><span>ASL avatar</span>
+          <select id="set-avatar">
+            <option value="v2-subject-1">v2-subject-1 (male)</option>
+            <option value="v2-subject-2">v2-subject-2 (female)</option>
+            <option value="v2-subject-3">v2-subject-3</option>
+          </select>
+        </label>
+        <label class="field"><span>Voice for “Speak it”</span>
+          <select id="set-voice">
+            <option value="default-male">default-male</option>
+            <option value="default-female">default-female</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="check"><input type="checkbox" id="set-continuous" /> <span>Continuous recognition (preview) — phrases lock in while the worker is still signing</span></label>
+      <label class="check"><input type="checkbox" id="set-asr" /> <span>Live bridge also listens to speech (<code>asr</code> modality)</span></label>
+
+      <div class="settings-actions">
+        <button class="btn" type="button" data-action="test-key">Test key</button>
+        <button class="btn" type="button" data-action="show-usage">Show usage</button>
+        <button class="btn" type="button" data-action="reset-sample">Reset sample data</button>
+        <button class="btn danger" type="button" data-action="clear-all">Clear everything</button>
+      </div>
+      <p class="fineprint" id="settings-status" role="status" aria-live="polite"></p>
+      <div class="dialog-foot">
+        <button class="btn primary" type="button" data-action="save-settings">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

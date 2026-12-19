@@ -18,6 +18,13 @@ with the **Amplify skill** from the Agent Toolkit for AWS.
 
 ![Relay demonstration thumbnail](media/thumbnail.png)
 
+## Other projects in this repository
+
+- **[`signshift/`](signshift/README.md)** — SignShift, an ASL-first shift handover for Deaf factory
+technicians, built on the Sign-Speak IRIS 5 API for The IRIS 5 Hackathon (2026). Static app:
+`https://absz991013-blip.github.io/relay-handover/signshift/`
+- **`shiftvoice/`** — ShiftVoice interactive console (NeuraViz AI Challenge).
+
 ## The problem it solves
 
 On a line that runs three shifts a day, the most important information of the day is a ten-minute
