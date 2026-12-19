@@ -5,7 +5,7 @@
 
 import { SignSpeakClient, SignSpeakError, errorText } from './api.js';
 import { RealtimeSession } from './realtime.js';
-import { SAMPLE_CLIPS, SCRIPTED_LATENCY_MS } from './fixtures.js';
+import { SAMPLE_CLIPS, SCRIPTED_LATENCY_MS, SAMPLE_BRIEF_ASL } from './fixtures.js';
 import {
   loadSettings, saveSettings, loadLedger, saveLedger, resetLedger, clearLedger,
   loadAslCache, saveAslCache, hashText,
@@ -301,6 +301,14 @@ async function ensureAsl(text, { force = false, onProgress } = {}) {
 async function playBriefAsl() {
   const top = firstTenMinutes(state.ledger.entries, state.ledger.currentShift, 4);
   const text = briefText(top);
+  // The sample shift's brief already has a real slg.3 job (publishable demo key) — reuse it.
+  if (SAMPLE_BRIEF_ASL && SAMPLE_BRIEF_ASL.text === text && state.settings.avatar === SAMPLE_BRIEF_ASL.avatar) {
+    const briefKey = hashText(`${text}|${state.settings.avatar}`);
+    if (!state.aslCache[briefKey]) {
+      state.aslCache[briefKey] = { jobId: SAMPLE_BRIEF_ASL.jobId, text, at: Date.now() };
+      saveAslCache(state.aslCache);
+    }
+  }
   if (!keyIsLive()) {
     state.brief.error = 'ASL videos come from Sign-Speak’s avatar API (/sign/generations). Connect a key in Settings first.';
     renderBoard();

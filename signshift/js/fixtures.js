@@ -113,6 +113,14 @@ export const SAMPLE_CLIPS = [
   },
 ];
 
+/** Real slg.3 avatar output for the sample First 10 minutes brief (same publishable demo key). */
+export const SAMPLE_BRIEF_ASL = {
+  jobId: 'slggen_13986cff4fea4e4ab6ee1f27135600f2',
+  avatar: 'v2-subject-1',
+  text: 'First: Press 4 light curtain fault. Next: OP-210 torque readings are drifting high on three out of twenty parts. Next: Night shift ran 412 units, nine short of target because of the Press 4 stop. Next: Conveyor 2 is making a grinding noise near the drive.',
+  durationSec: 20.125,
+};
+
 /** Used for the scripted demo when no API key is configured. */
 export const SCRIPTED_LATENCY_MS = 1400;
 
