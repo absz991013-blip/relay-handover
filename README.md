@@ -12,9 +12,9 @@ with the **Amplify skill** from the Agent Toolkit for AWS.
 
 - **App:** Relay (`amplify.jsonc` in this repo)
 - **Category:** `#workplace-efficiency`
-- **Demo video:** [`media/relay-demo.mp4`](media/relay-demo.mp4) — 1:42, English narration and captions
+- **Demo video:** [`media/relay-demo.mp4`](media/relay-demo.mp4) — 1:52, English narration and captions, closing with the entry line for the Amplify Your Ideas hackathon
 - **Article:** [`article.md`](article.md)
-- **Submission steps left to the entrant's accounts:** [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
+- **Built with the Amplify skill from the Agent Toolkit for AWS:** [`docs/AGENT-TOOLKIT.md`](docs/AGENT-TOOLKIT.md)
 
 ![Relay demonstration thumbnail](media/thumbnail.png)
 

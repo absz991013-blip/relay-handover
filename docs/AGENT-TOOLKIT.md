@@ -6,6 +6,24 @@
 aws agent-toolkit add-skill --skill-name aws-amplify
 ```
 
+Run in the project on the build machine (AWS CLI 2.43.7):
+
+```
+$ aws agent-toolkit add-skill --skill-name aws-amplify --agent claude-code
+Installed aws-amplify (v3) to Claude Code — ~/.claude/skills.
+
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": [
+        {
+            "agent": "Claude Code",
+            "name": "aws-amplify",
+            "path": "~/.claude/skills/aws-amplify/SKILL.md"
+        }
+    ]
+}
+```
+
 The same command is what `aws amplifygen3 local init --type fullstack` prints as the recommended next
 step after scaffolding:
 
@@ -16,8 +34,9 @@ Using an AI coding agent? Install the Amplify Gen 3 skill so the agent knows the
 {"ok": true, "data": {"app": "relay", "type": "fullstack", "config": "amplify.jsonc (created)", ...}}
 ```
 
-The skill files are committed at [`.claude/skills/aws-amplify`](../.claude/skills/aws-amplify) so the
-submission can be checked without an AWS account (SKILL.md + 90 references).
+The installed skill files (v3) are committed at
+[`.claude/skills/aws-amplify`](../.claude/skills/aws-amplify) so the submission can be checked
+without an AWS account (SKILL.md + 98 references).
 
 ## What the skill was used for
 
@@ -34,10 +53,13 @@ submission can be checked without an AWS account (SKILL.md + 90 references).
 
 - `aws amplifygen3 local init --type fullstack --app relay` → created `amplify.jsonc`, `migrations/`,
   `.secrets/`, installed `@aws-amplifygen3/*` client packages.
+- `aws agent-toolkit add-skill --skill-name aws-amplify --agent claude-code` → installed aws-amplify
+  v3 (transcript above); the same files are committed under `.claude/skills/aws-amplify`.
 - `npm run build` → production build passes with TypeScript checks.
+- `npm run lint` → clean.
 - `npm test` → 12 unit tests over the parser, recurrence and brief.
 - The app was driven in a real Chromium session (log a note, brief updates, radar, history) and the
   screenshots in `docs/shots/` come from that session.
 
-Not performed here (needs the entrant's AWS account): `aws login`, `aws agent-toolkit add-skill`,
-`aws amplifygen3 deploy`. Those steps and the expected output are in the root `README.md`.
+Not performed here (needs the entrant's AWS account): `aws login` and `aws amplifygen3 deploy`.
+Those steps and the expected output are in the root `README.md`.

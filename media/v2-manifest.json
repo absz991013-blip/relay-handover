@@ -1,0 +1,12 @@
+{
+  "file": "relay-demo.mp4",
+  "length_seconds": 112.53,
+  "base_cut": "relay-demo-v1.mp4 (102.47s, archived outside the repo: work/archive/relay-v1/relay-demo-v1.mp4)",
+  "added_segment": {
+    "card": "entry-card.png",
+    "seconds": 10.06,
+    "spoken_line": "This is my entry for the AWS Amplify Your Ideas hackathon, built with the Amplify skill from the Agent Toolkit for AWS.",
+    "voice": "en-US-AndrewMultilingualNeural"
+  },
+  "why": "The Amplify Your Ideas rules require the demo video to mention the competition in the audio, so the closing card says it out loud (the original cut only named AWS Amplify on screen)."
+}
