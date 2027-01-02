@@ -1,0 +1,121 @@
+{
+  "passed": 23,
+  "total": 23,
+  "checks": [
+    {
+      "name": "A: save locked before confirmation",
+      "ok": true,
+      "detail": "data-ready=false"
+    },
+    {
+      "name": "A: save button disabled while locked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A: evidence quote shown for fields",
+      "ok": true,
+      "detail": "4 evidence rows"
+    },
+    {
+      "name": "A: still locked while not-visible row is unconfirmed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A: editing a field re-locks the gate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A: gate unlocks after every field is confirmed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A: correction is shown before saving",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A: entry persisted with vision metadata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A: saved severity is the corrected S3",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "A: equipment is OP-140",
+      "ok": true,
+      "detail": "OP-140"
+    },
+    {
+      "name": "A: correction recorded (severity 2 -> 3)",
+      "ok": true,
+      "detail": "[{\"field\": \"severity\", \"modelValue\": \"2\", \"humanValue\": \"3\", \"reason\": \"corrected\", \"at\": \"2027-01-02T07:48:24.486Z\"}]"
+    },
+    {
+      "name": "A: evidence kept with the entry",
+      "ok": true,
+      "detail": "SERVO OVERHEAT"
+    },
+    {
+      "name": "B: gate locked with blockers listed",
+      "ok": true,
+      "detail": "Station: not confirmed yet"
+    },
+    {
+      "name": "B: confirming every row (station left blank) unlocks the gate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B: second photo entry saved",
+      "ok": true,
+      "detail": "2 photo entries"
+    },
+    {
+      "name": "B: human-entered equipment is saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B: blank station stays null and is flagged not visible",
+      "ok": true,
+      "detail": "station=None"
+    },
+    {
+      "name": "B: no equipment correction needed (model value confirmed)",
+      "ok": true,
+      "detail": "model proposed OP-210"
+    },
+    {
+      "name": "C: 'No handover content' shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C: no save button exists for a stop photo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C: still exactly 2 entries after the stop photo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D: photo entries carry a 'from photo' badge",
+      "ok": true,
+      "detail": "2 badges"
+    },
+    {
+      "name": "D: OP-140 photo entry appears on the Handover tab",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

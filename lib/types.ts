@@ -2,6 +2,23 @@ export type EntryKind = "issue" | "change" | "safety" | "quality" | "note";
 export type EntryStatus = "open" | "monitoring" | "closed";
 export type Severity = 1 | 2 | 3;
 
+/**
+ * Provenance for an entry that was read from a photo by VisionPsy2 (Relay
+ * Vision Intake). Optional: every older entry simply has no `vision` field.
+ */
+export interface EntryVision {
+  model: string;
+  promptVersion: string;
+  confidence: Record<string, string>;
+  evidence: Record<string, string>;
+  notVisible: string[];
+  corrections: { field: string; modelValue: string | null; humanValue: string; reason: string; at: string }[];
+  latencyS: number | null;
+  hasImage: true;
+  imageRef: string | null;
+  note: string;
+}
+
 export interface Shift {
   id: string;
   area: string;
@@ -26,6 +43,7 @@ export interface Entry {
   resolution: string | null;
   occurredAt: string; // ISO
   createdAt: string; // ISO
+  vision?: EntryVision;
 }
 
 export interface Dataset {

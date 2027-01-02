@@ -1,0 +1,170 @@
+{
+  "benchmark": "RelayBench-Vision v1.0",
+  "model": "VisionPsy2-490M",
+  "promptVersion": "v1",
+  "runAt": "2027-01-02T07:52:13.654252+00:00",
+  "host": {
+    "machine": "x86_64",
+    "processor": "AMD EPYC 9R45 96-Core Processor",
+    "vcpu": 4,
+    "ram_gb": 3.8,
+    "gpu": "none (CPU only)",
+    "os": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41",
+    "python": "3.12.16"
+  },
+  "params": {
+    "temperature": 0,
+    "ctx": 8192,
+    "max_tokens": 360,
+    "image_min_tokens": 64,
+    "image_max_tokens": 1024,
+    "threads": 4,
+    "ngl": 0,
+    "runtime": "llama.cpp b11938 llama-mtmd-cli (CPU)"
+  },
+  "summary": {
+    "images": 2,
+    "json_ok": 0,
+    "has_handover_correct": "0/2",
+    "visible_field_accuracy": "0/0",
+    "visible_field_accuracy_pct": null,
+    "visible_fields": {
+      "total": 0,
+      "correct": 0,
+      "wrong_confident": 0,
+      "wrong_low": 0,
+      "missed": 0
+    },
+    "abstention": {
+      "required": 0,
+      "correct": 0,
+      "hallucinated": 0,
+      "hallucinated_confident": 0
+    },
+    "kind_correct": "0/0",
+    "silent_errors": 0,
+    "auto_accept": 0,
+    "median_latency_s": 24.5,
+    "mean_latency_s": 24.5,
+    "max_latency_s": 24.5,
+    "peak_rss_mb": 870.1
+  },
+  "items": [
+    {
+      "item": {
+        "id": "E1",
+        "file": "images/E1_hmi_overheat.png",
+        "type": "HMI alarm screen (clean)",
+        "difficulty": "easy",
+        "description": "OP-140 servo overheat alarm E-204, STATE ACTIVE, LINE STOPPED.",
+        "has_handover": true,
+        "expected": {
+          "equipment": "OP-140",
+          "station": null,
+          "symptom_any": [
+            "servo overheat",
+            "overheat"
+          ],
+          "severity": 3,
+          "status": "open",
+          "kind": "issue"
+        },
+        "not_visible": [
+          "station"
+        ]
+      },
+      "ok": false,
+      "latency_s": 24.43,
+      "peak_rss_mb": 870.1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "wall_s": 68.02,
+          "peak_rss_mb": 692.6,
+          "json": false
+        },
+        {
+          "attempt": 2,
+          "returncode": 0,
+          "wall_s": 24.43,
+          "peak_rss_mb": 870.1,
+          "json": false
+        }
+      ],
+      "raw_text": "{\"has_handover\": \"true\", \"equipment\": \"OP-140\", \"station\": \"OP-210\", \"symptom\": \"servo overheat\", \"severity\": \"2\", \"status\": \"active\", \"kind\": \"issue\", \"evidence\": {\"equipment\": \"CV-07\", \"station\": \"OP-210\", \"symptom\": \"jam\", \"severity\": \"medium\", \"status\": \"active\", \"confidence\": {\"equipment\": \"high\", \"station\": \"none\", \"symptom\": \"high\", \"severity\": \"medium\", \"status\": \"active\", \"kind\": \"issue\"}",
+      "data": null,
+      "problems": [
+        "model did not return valid JSON — manual entry required"
+      ],
+      "grade": {
+        "has_handover_ok": false,
+        "fields": {},
+        "kind_ok": null,
+        "silent_errors": 0,
+        "wrong_confident": 0,
+        "hallucinated": 0,
+        "hallucinated_confident": 0,
+        "error": "no data"
+      }
+    },
+    {
+      "item": {
+        "id": "E3",
+        "file": "images/E3_handwritten_ko.png",
+        "type": "Handwritten Korean shift note",
+        "difficulty": "medium",
+        "description": "야간조 교대메모: 03:20 OP-210 리크테스트 불량 3회, 지그 청소 후 재검사 중, 조치중.",
+        "has_handover": true,
+        "expected": {
+          "equipment": "OP-210",
+          "station": null,
+          "symptom_any": [
+            "leak test reject",
+            "leak test"
+          ],
+          "severity": 2,
+          "status": "monitoring",
+          "kind": "quality"
+        },
+        "not_visible": [
+          "station"
+        ]
+      },
+      "ok": false,
+      "latency_s": 24.5,
+      "peak_rss_mb": 865.5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "wall_s": 25.71,
+          "peak_rss_mb": 743.7,
+          "json": false
+        },
+        {
+          "attempt": 2,
+          "returncode": 0,
+          "wall_s": 24.5,
+          "peak_rss_mb": 865.5,
+          "json": false
+        }
+      ],
+      "raw_text": "{\"has_handover\": \"true\", \"equipment\": \"CV-07\", \"station\": \"OP-210\", \"symptom\": \"jam\", \"severity\": \"2\", \"status\": \"monitoring\", \"kind\": \"issue\", \"evidence\": {\"equipment\": \"CV-07\", \"station\": \"none\", \"symptom\": \"high\", \"severity\": \"medium\", \"status\": \"high\"}, \"confidence\": {\"equipment\": \"high\", \"station\": \"none\", \"symptom\": \"high\", \"severity\": \"medium\", \"status\": \"high\", \"kind\": \"issue\"}",
+      "data": null,
+      "problems": [
+        "model did not return valid JSON — manual entry required"
+      ],
+      "grade": {
+        "has_handover_ok": false,
+        "fields": {},
+        "kind_ok": null,
+        "silent_errors": 0,
+        "wrong_confident": 0,
+        "hallucinated": 0,
+        "hallucinated_confident": 0,
+        "error": "no data"
+      }
+    }
+  ]
+}

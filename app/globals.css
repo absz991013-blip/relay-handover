@@ -1732,3 +1732,353 @@ textarea {
 .past-banner .btn {
   margin-left: auto;
 }
+
+/* ---------- Vision Intake (photo → VisionPsy2 → human confirm) ---------- */
+
+.vision-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.vision-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+  gap: 18px;
+}
+
+@media (max-width: 980px) {
+  .vision-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vision-drop {
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 12px;
+  background: #fbf9f5;
+  min-height: 212px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  overflow: hidden;
+  outline: none;
+}
+
+.vision-drop:focus-visible,
+.vision-drop.is-drag {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.vision-photo {
+  max-width: 100%;
+  max-height: 262px;
+  border-radius: 8px;
+  display: block;
+  box-shadow: var(--shadow);
+}
+
+.vision-drop-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 12px;
+}
+
+.vision-drop-icon {
+  font-size: 22px;
+  color: var(--muted-2);
+}
+
+.vision-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.vision-samples .btn[data-active="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.vision-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.vision-placeholder {
+  padding: 6px 2px;
+}
+
+.vision-placeholder-title {
+  font-weight: 650;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.vision-reading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbf9f5;
+}
+
+.vision-error {
+  border: 1px solid #f6d3c9;
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+}
+
+.vision-error-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+
+.vision-none {
+  border: 1px solid var(--line);
+  background: #fbf9f5;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 12.5px;
+}
+
+.vision-none-title {
+  font-weight: 650;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.vision-saved {
+  border: 1px solid #c7e6d3;
+  background: var(--ok-soft);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 12.5px;
+}
+
+.vision-saved-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  color: var(--ok);
+  margin-bottom: 4px;
+}
+
+.vision-review {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fffdfa;
+}
+
+.vision-review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+}
+
+.vision-row {
+  border-top: 1px dashed #ece6da;
+  padding: 10px 0 8px;
+}
+
+.vision-row-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+
+.vision-field {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  min-width: 72px;
+}
+
+.vision-conf {
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #f1f0ec;
+  color: #5b6270;
+}
+
+.vision-conf[data-level="high"] {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.vision-conf[data-level="medium"] {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.vision-conf[data-level="low"] {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.vision-nv {
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #fdf1de;
+  color: var(--amber);
+}
+
+.vision-ok {
+  font-size: 10.5px;
+  color: var(--ok);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 650;
+  margin-left: auto;
+}
+
+.vision-row-main {
+  display: flex;
+  gap: 6px;
+}
+
+.vision-row-main input,
+.vision-row-main select {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  padding: 6px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.vision-row[data-confirmed="true"] input,
+.vision-row[data-confirmed="true"] select {
+  border-color: var(--ok);
+  background: #f7fbf8;
+}
+
+.vision-evidence {
+  font-size: 11.5px;
+  color: #5a5245;
+  margin-top: 5px;
+}
+
+.vision-evidence .eyebrow {
+  margin-right: 6px;
+}
+
+.vision-row-hint {
+  font-size: 11px;
+  color: var(--amber);
+  margin-top: 4px;
+}
+
+.vision-corrected {
+  font-size: 11.5px;
+  color: var(--teal);
+  margin-top: 4px;
+  font-weight: 550;
+}
+
+.vision-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.vision-gate {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #fdf1de;
+  color: #7a4a0c;
+  font-size: 12px;
+  border: 1px solid #f3e0c2;
+}
+
+.vision-gate[data-ready="true"] {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: #c7e6d3;
+}
+
+.vision-gate-title {
+  font-weight: 600;
+}
+
+.vision-blockers {
+  margin: 5px 0 0 16px;
+  padding: 0;
+  font-size: 11.5px;
+}
+
+.vision-pill {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.vision-provenance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.vision-prov-chip {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #f1f0ec;
+  color: #5b6270;
+}
+
+.vision-prov-corrected {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.vision-correction {
+  font-size: 11px;
+  color: #5a5245;
+  background: #f6f3ec;
+  border-radius: 6px;
+  padding: 2px 6px;
+}

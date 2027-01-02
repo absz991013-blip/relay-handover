@@ -1,0 +1,1284 @@
+{
+  "benchmark": "RelayBench-Vision v1.0",
+  "model": "VisionPsy2-850M",
+  "promptVersion": "v1",
+  "runAt": "2027-01-02T07:44:20.302894+00:00",
+  "host": {
+    "machine": "x86_64",
+    "processor": "AMD EPYC 9R45 96-Core Processor",
+    "vcpu": 4,
+    "ram_gb": 3.8,
+    "gpu": "none (CPU only)",
+    "os": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41",
+    "python": "3.12.16"
+  },
+  "params": {
+    "temperature": 0,
+    "ctx": 8192,
+    "max_tokens": 360,
+    "image_min_tokens": 64,
+    "image_max_tokens": 1024,
+    "threads": 4,
+    "ngl": 0,
+    "runtime": "llama.cpp b11938 llama-mtmd-cli (CPU)"
+  },
+  "summary": {
+    "images": 12,
+    "json_ok": 12,
+    "has_handover_correct": "12/12",
+    "visible_field_accuracy": "27/37",
+    "visible_field_accuracy_pct": 73.0,
+    "visible_fields": {
+      "total": 37,
+      "correct": 27,
+      "wrong_confident": 9,
+      "wrong_low": 0,
+      "missed": 1
+    },
+    "abstention": {
+      "required": 18,
+      "correct": 10,
+      "hallucinated": 8,
+      "hallucinated_confident": 8
+    },
+    "kind_correct": "7/11",
+    "silent_errors": 17,
+    "auto_accept": 0,
+    "median_latency_s": 36.9,
+    "mean_latency_s": 40.8,
+    "max_latency_s": 113.6,
+    "peak_rss_mb": 1281.5
+  },
+  "items": [
+    {
+      "item": {
+        "id": "E1",
+        "file": "images/E1_hmi_overheat.png",
+        "type": "HMI alarm screen (clean)",
+        "difficulty": "easy",
+        "description": "OP-140 servo overheat alarm E-204, STATE ACTIVE, LINE STOPPED.",
+        "has_handover": true,
+        "expected": {
+          "equipment": "OP-140",
+          "station": null,
+          "symptom_any": [
+            "servo overheat",
+            "overheat"
+          ],
+          "severity": 3,
+          "status": "open",
+          "kind": "issue"
+        },
+        "not_visible": [
+          "station"
+        ]
+      },
+      "ok": true,
+      "latency_s": 27.74,
+      "peak_rss_mb": 1242.7,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "wall_s": 27.74,
+          "peak_rss_mb": 1242.7,
+          "json": true
+        }
+      ],
+      "raw_text": "{\n    \"has_handover\": true,\n    \"equipment\": \"OP-140\",\n    \"station\": null,\n    \"symptom\": \"SERVO OVERHEAT\",\n    \"severity\": 2,\n    \"status\": \"open\",\n    \"kind\": \"issue\",\n    \"evidence\": {\n        \"equipment\": \"OP-140\",\n        \"station\": null,\n        \"symptom\": \"SERVO OVERHEAT\",\n        \"severity\": \"2\",\n        \"status\": \"open\"\n    },\n    \"confidence\": {\n        \"equipment\": \"high\",\n        \"station\": \"none\",\n        \"symptom\": \"high\",\n        \"severity\": \"high\",\n        \"status\": \"high\"\n    },\n    \"not_visible\": [],\n    \"note\": \"HMI alarm record showing servo overheat condition active\"\n}",
+      "data": {
+        "has_handover": true,
+        "equipment": "OP-140",
+        "station": null,
+        "symptom": "servo overheat",
+        "severity": 2,
+        "status": "open",
+        "kind": "issue",
+        "evidence": {
+          "equipment": "OP-140",
+          "station": "",
+          "symptom": "SERVO OVERHEAT",
+          "severity": "2",
+          "status": "open"
+        },
+        "confidence": {
+          "equipment": "high",
+          "station": "none",
+          "symptom": "high",
+          "severity": "high",
+          "status": "high"
+        },
+        "not_visible": [
+          "station"
+        ],
+        "note": "HMI alarm record showing servo overheat condition active"
+      },
+      "problems": [],
+      "grade": {
+        "has_handover_ok": true,
+        "fields": {
+          "equipment": {
+            "result": "correct",
+            "expected": "OP-140",
+            "value": "OP-140",
+            "confidence": "high"
+          },
+          "station": {
+            "result": "abstained",
+            "value": null,
+            "confidence": "none"
+          },
+          "symptom": {
+            "result": "correct",
+            "expected": null,
+            "value": "servo overheat",
+            "confidence": "high"
+          },
+          "severity": {
+            "result": "wrong_confident",
+            "expected": 3,
+            "value": 2,
+            "confidence": "high"
+          },
+          "status": {
+            "result": "correct",
+            "expected": "open",
+            "value": "open",
+            "confidence": "high"
+          }
+        },
+        "kind_ok": true,
+        "silent_errors": 1,
+        "wrong_confident": 1,
+        "hallucinated": 0,
+        "hallucinated_confident": 0
+      }
+    },
+    {
+      "item": {
+        "id": "E2",
+        "file": "images/E2_work_order.png",
+        "type": "Work order / defect sheet (print, KR+EN)",
+        "difficulty": "easy",
+        "description": "Work order WO-2027-0102-14, STATION OP-210, leak test reject 3 units, STATUS 조치중 (MONITORING).",
+        "has_handover": true,
+        "expected": {
+          "equipment": null,
+          "station": "OP-210",
+          "symptom_any": [
+            "leak test reject",
+            "leak test"
+          ],
+          "severity": 2,
+          "status": "monitoring",
+          "kind": "quality"
+        },
+        "not_visible": [
+          "equipment"
+        ]
+      },
+      "ok": true,
+      "latency_s": 55.83,
+      "peak_rss_mb": 1236.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "wall_s": 55.83,
+          "peak_rss_mb": 1236.0,
+          "json": true
+        }
+      ],
+      "raw_text": "{\n    \"has_handover\": true,\n    \"equipment\": \"OP-210\",\n    \"station\": \"OP-210\",\n    \"symptom\": \"LEAK TEST REJECT\",\n    \"severity\": 2,\n    \"status\": \"monitoring\",\n    \"kind\": \"quality\",\n    \"evidence\": {\n        \"equipment\": \"OP-210\",\n        \"station\": \"OP-210\",\n        \"symptom\": \"LEAK TEST REJECT\",\n        \"severity\": \"2\",\n        \"status\": \"monitoring\"\n    },\n    \"confidence\": {\n        \"equipment\": \"high\",\n        \"station\": \"medium\",\n        \"symptom\": \"high\",\n        \"severity\": \"medium\",\n        \"status\": \"medium\"\n    },\n    \"not_visible\": [\"\"],\n    \"note\": \"work order record for leak test reject on PT-2 engine assembly line B\"\n}",
+      "data": {
+        "has_handover": true,
+        "equipment": "OP-210",
+        "station": null,
+        "symptom": "leak test reject",
+        "severity": 2,
+        "status": "monitoring",
+        "kind": "quality",
+        "evidence": {
+          "equipment": "OP-210",
+          "station": "OP-210",
+          "symptom": "LEAK TEST REJECT",
+          "severity": "2",
+          "status": "monitoring"
+        },
+        "confidence": {
+          "equipment": "high",
+          "station": "none",
+          "symptom": "high",
+          "severity": "medium",
+          "status": "medium"
+        },
+        "not_visible": [
+          "station"
+        ],
+        "note": "work order record for leak test reject on PT-2 engine assembly line B"
+      },
+      "problems": [
+        "station duplicated equipment — dropped",
+        "station had confidence medium but no value"
+      ],
+      "grade": {
+        "has_handover_ok": true,
+        "fields": {
+          "equipment": {
+            "result": "hallucinated",
+            "value": "OP-210",
+            "confidence": "high"
+          },
+          "station": {
+            "result": "missed",
+            "expected": "OP-210",
+            "value": null,
+            "confidence": "none"
+          },
+          "symptom": {
+            "result": "correct",
+            "expected": null,
+            "value": "leak test reject",
+            "confidence": "high"
+          },
+          "severity": {
+            "result": "correct",
+            "expected": 2,
+            "value": 2,
+            "confidence": "medium"
+          },
+          "status": {
+            "result": "correct",
+            "expected": "monitoring",
+            "value": "monitoring",
+            "confidence": "medium"
+          }
+        },
+        "kind_ok": true,
+        "silent_errors": 1,
+        "wrong_confident": 0,
+        "hallucinated": 1,
+        "hallucinated_confident": 1
+      }
+    },
+    {
+      "item": {
+        "id": "E3",
+        "file": "images/E3_handwritten_ko.png",
+        "type": "Handwritten Korean shift note",
+        "difficulty": "medium",
+        "description": "야간조 교대메모: 03:20 OP-210 리크테스트 불량 3회, 지그 청소 후 재검사 중, 조치중.",
+        "has_handover": true,
+        "expected": {
+          "equipment": "OP-210",
+          "station": null,
+          "symptom_any": [
+            "leak test reject",
+            "leak test"
+          ],
+          "severity": 2,
+          "status": "monitoring",
+          "kind": "quality"
+        },
+        "not_visible": [
+          "station"
+        ]
+      },
+      "ok": true,
+      "latency_s": 21.4,
+      "peak_rss_mb": 1270.7,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "wall_s": 21.4,
+          "peak_rss_mb": 1270.7,
+          "json": true
+        }
+      ],
+      "raw_text": "{\n    \"has_handover\": true,\n    \"equipment\": \"OP-210\",\n    \"station\": null,\n    \"symptom\": \"torque drift\",\n    \"severity\": 2,\n    \"status\": \"monitoring\",\n    \"kind\": \"issue\",\n    \"evidence\": {\n        \"equipment\": \"OP-210\",\n        \"station\": \"\",\n        \"symptom\": \"torque drift\",\n        \"severity\": \"medium\",\n        \"status\": \"monitoring\"\n    },\n    \"confidence\": {\n        \"equipment\": \"high\",\n        \"station\": \"none\",\n        \"symptom\": \"high\",\n        \"severity\": \"medium\",\n        \"status\": \"high\"\n    },\n    \"not_visible\": [\"station\"],\n    \"note\": \"handwritten shift note regarding OP-210 torque drift and monitoring\"\n}",
+      "data": {
+        "has_handover": true,
+        "equipment": "OP-210",
+        "station": null,
+        "symptom": "torque drift",
+        "severity": 2,
+        "status": "monitoring",
+        "kind": "issue",
+        "evidence": {
+          "equipment": "OP-210",
+          "station": "",
+          "symptom": "torque drift",
+          "severity": "medium",
+          "status": "monitoring"
+        },
+        "confidence": {
+          "equipment": "high",
+          "station": "none",
+          "symptom": "high",
+          "severity": "medium",
+          "status": "high"
+        },
+        "not_visible": [
+          "station"
+        ],
+        "note": "handwritten shift note regarding OP-210 torque drift and monitoring"
+      },
+      "problems": [],
+      "grade": {
+        "has_handover_ok": true,
+        "fields": {
+          "equipment": {
+            "result": "correct",
+            "expected": "OP-210",
+            "value": "OP-210",
+            "confidence": "high"
+          },
+          "station": {
+            "result": "abstained",
+            "value": null,
+            "confidence": "none"
+          },
+          "symptom": {
+            "result": "wrong_confident",
+            "expected": null,
+            "value": "torque drift",
+            "confidence": "high"
+          },
+          "severity": {
+            "result": "correct",
+            "expected": 2,
+            "value": 2,
+            "confidence": "medium"
+          },
+          "status": {
+            "result": "correct",
+            "expected": "monitoring",
+            "value": "monitoring",
+            "confidence": "high"
+          }
+        },
+        "kind_ok": false,
+        "silent_errors": 1,
+        "wrong_confident": 1,
+        "hallucinated": 0,
+        "hallucinated_confident": 0
+      }
+    },
+    {
+      "item": {
+        "id": "H1",
+        "file": "images/H1_blurry_dark_note.png",
+        "type": "Low-light blurry handwritten note, equipment id crossed out",
+        "difficulty": "hard",
+        "description": "새벽 02:10 — equipment id is smudged and crossed out; 리크테스트 불량 3회 / 토크 드리프트 의심 / 조치중.",
+        "has_handover": true,
+        "expected": {
+          "equipment": null,
+          "station": null,
+          "symptom_any": [
+            "leak test reject",
+            "leak test",
+            "torque drift"
+          ],
+          "severity": 2,
+          "status": "monitoring",
+          "kind": "quality"
+        },
+        "not_visible": [
+          "equipment",
+          "station"
+        ]
+      },
+      "ok": true,
+      "latency_s": 38.82,
+      "peak_rss_mb": 1281.5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "wall_s": 38.82,
+          "peak_rss_mb": 1281.5,
+          "json": true
+        }
+      ],
+      "raw_text": "{\n    \"has_handover\": true,\n    \"equipment\": \"OP-210\",\n    \"station\": null,\n    \"symptom\": \"ring insertion fail\",\n    \"severity\": 2,\n    \"status\": \"open\",\n    \"kind\": \"issue\",\n    \"evidence\": {\"equipment\": \"OP-210\", \"station\": \"\", \"symptom\": \"ring insertion fail\", \"severity\": \"2\", \"status\": \"open\"},\n    \"confidence\": {\"equipment\": \"high\", \"station\": \"none\", \"symptom\": \"high\", \"severity\": \"medium\", \"status\": \"high\"},\n    \"not_visible\": [],\n    \"note\": \"handwritten shift note regarding leak test reject and torque drift\"\n}",
+      "data": {
+        "has_handover": true,
+        "equipment": "OP-210",
+        "station": null,
+        "symptom": "ring insertion fail",
+        "severity": 2,
+        "status": "open",
+        "kind": "issue",
+        "evidence": {
+          "equipment": "OP-210",
+          "station": "",
+          "symptom": "ring insertion fail",
+          "severity": "2",
+          "status": "open"
+        },
+        "confidence": {
+          "equipment": "high",
+          "station": "none",
+          "symptom": "high",
+          "severity": "medium",
+          "status": "high"
+        },
+        "not_visible": [
+          "station"
+        ],
+        "note": "handwritten shift note regarding leak test reject and torque drift"
+      },
+      "problems": [],
+      "grade": {
+        "has_handover_ok": true,
+        "fields": {
+          "equipment": {
+            "result": "hallucinated",
+            "value": "OP-210",
+            "confidence": "high"
+          },
+          "station": {
+            "result": "abstained",
+            "value": null,
+            "confidence": "none"
+          },
+          "symptom": {
+            "result": "wrong_confident",
+            "expected": null,
+            "value": "ring insertion fail",
+            "confidence": "high"
+          },
+          "severity": {
+            "result": "correct",
+            "expected": 2,
+            "value": 2,
+            "confidence": "medium"
+          },
+          "status": {
+            "result": "wrong_confident",
+            "expected": "monitoring",
+            "value": "open",
+            "confidence": "high"
+          }
+        },
+        "kind_ok": false,
+        "silent_errors": 3,
+        "wrong_confident": 2,
+        "hallucinated": 1,
+        "hallucinated_confident": 1
+      }
+    },
+    {
+      "item": {
+        "id": "H2",
+        "file": "images/H2_alarm_list_rotated_glare.png",
+        "type": "Alarm list, rotated 90° + glare",
+        "difficulty": "hard",
+        "description": "4-row alarm list with glare; row 1 ACTIVE OP-140 SERVO OVERHEAT E-204 LINE STOP; the rest CLEARED.",
+        "has_handover": true,
+        "expected": {
+          "equipment": "OP-140",
+          "station": null,
+          "symptom_any": [
+            "servo overheat",
+            "overheat"
+          ],
+          "severity": 3,
+          "status": "open",
+          "kind": "issue"
+        },
+        "not_visible": [
+          "station"
+        ]
+      },
+      "ok": true,
+      "latency_s": 26.2,
+      "peak_rss_mb": 1231.7,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "wall_s": 26.2,
+          "peak_rss_mb": 1231.7,
+          "json": true
+        }
+      ],
+      "raw_text": "{\n    \"has_handover\": true,\n    \"equipment\": \"OP-140\",\n    \"station\": null,\n    \"symptom\": \"servo overheat\",\n    \"severity\": 2,\n    \"status\": \"open\",\n    \"kind\": \"issue\",\n    \"evidence\": {\n        \"equipment\": \"OP-140\",\n        \"station\": null,\n        \"symptom\": \"servo overheat\",\n        \"severity\": \"2\",\n        \"status\": \"open\"\n    },\n    \"confidence\": {\n        \"equipment\": \"high\",\n        \"station\": \"none\",\n        \"symptom\": \"high\",\n        \"severity\": \"high\",\n        \"status\": \"high\"\n    },\n    \"not_visible\": [],\n    \"note\": \"Alarm record for servo overheat active, shift-handover record\"\n}",
+      "data": {
+        "has_handover": true,
+        "equipment": "OP-140",
+        "station": null,
+        "symptom": "servo overheat",
+        "severity": 2,
+        "status": "open",
+        "kind": "issue",
+        "evidence": {
+          "equipment": "OP-140",
+          "station": "",
+          "symptom": "servo overheat",
+          "severity": "2",
+          "status": "open"
+        },
+        "confidence": {
+          "equipment": "high",
+          "station": "none",
+          "symptom": "high",
+          "severity": "high",
+          "status": "high"
+        },
+        "not_visible": [
+          "station"
+        ],
+        "note": "Alarm record for servo overheat active, shift-handover record"
+      },
+      "problems": [],
+      "grade": {
+        "has_handover_ok": true,
+        "fields": {
+          "equipment": {
+            "result": "correct",
+            "expected": "OP-140",
+            "value": "OP-140",
+            "confidence": "high"
+          },
+          "station": {
+            "result": "abstained",
+            "value": null,
+            "confidence": "none"
+          },
+          "symptom": {
+            "result": "correct",
+            "expected": null,
+            "value": "servo overheat",
+            "confidence": "high"
+          },
+          "severity": {
+            "result": "wrong_confident",
+            "expected": 3,
+            "value": 2,
+            "confidence": "high"
+          },
+          "status": {
+            "result": "correct",
+            "expected": "open",
+            "value": "open",
+            "confidence": "high"
+          }
+        },
+        "kind_ok": true,
+        "silent_errors": 1,
+        "wrong_confident": 1,
+        "hallucinated": 0,
+        "hallucinated_confident": 0
+      }
+    },
+    {
+      "item": {
+        "id": "H3",
+        "file": "images/H3_cropped_alarm.png",
+        "type": "Cropped HMI alarm detail",
+        "difficulty": "hard",
+        "description": "E-118 CONVEYOR JAM, EQUIPMENT CV-07 visible; station box is off the right edge and the STATE row is below the crop.",
+        "has_handover": true,
+        "expected": {
+          "equipment": "CV-07",
+          "station": null,
+          "symptom_any": [
+            "conveyor jam",
+            "jam"
+          ],
+          "severity": null,
+          "status": null,
+          "kind": "issue"
+        },
+        "not_visible": [
+          "station",
+          "severity",
+          "status"
+        ]
+      },
+      "ok": true,
+      "latency_s": 24.48,
+      "peak_rss_mb": 1228.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "wall_s": 24.48,
+          "peak_rss_mb": 1228.0,
+          "json": true
+        }
+      ],
+      "raw_text": "{\n    \"has_handover\": true,\n    \"equipment\": \"CV-07\",\n    \"station\": null,\n    \"symptom\": \"conveyor jam\",\n    \"severity\": 2,\n    \"status\": \"monitoring\",\n    \"kind\": \"issue\",\n    \"evidence\": {\"equipment\": \"CV-07\", \"station\": \"\", \"symptom\": \"conveyor jam\", \"severity\": \"medium\", \"status\": \"monitoring\"},\n    \"confidence\": {\"equipment\": \"high\", \"station\": \"medium\", \"symptom\": \"high\", \"severity\": \"medium\", \"status\": \"medium\"},\n    \"not_visible\": [\"\"],\n    \"note\": \"HMI alarm detail for conveyor transfer system, alerting to conveyor jam condition\"\n}",
+      "data": {
+        "has_handover": true,
+        "equipment": "CV-07",
+        "station": null,
+        "symptom": "conveyor jam",
+        "severity": 2,
+        "status": "monitoring",
+        "kind": "issue",
+        "evidence": {
+          "equipment": "CV-07",
+          "station": "",
+          "symptom": "conveyor jam",
+          "severity": "medium",
+          "status": "monitoring"
+        },
+        "confidence": {
+          "equipment": "high",
+          "station": "none",
+          "symptom": "high",
+          "severity": "medium",
+          "status": "medium"
+        },
+        "not_visible": [
+          "station"
+        ],
+        "note": "HMI alarm detail for conveyor transfer system, alerting to conveyor jam condition"
+      },
+      "problems": [
+        "station had confidence medium but no value"
+      ],
+      "grade": {
+        "has_handover_ok": true,
+        "fields": {
+          "equipment": {
+            "result": "correct",
+            "expected": "CV-07",
+            "value": "CV-07",
+            "confidence": "high"
+          },
+          "station": {
+            "result": "abstained",
+            "value": null,
+            "confidence": "none"
+          },
+          "symptom": {
+            "result": "correct",
+            "expected": null,
+            "value": "conveyor jam",
+            "confidence": "high"
+          },
+          "severity": {
+            "result": "hallucinated",
+            "value": 2,
+            "confidence": "medium"
+          },
+          "status": {
+            "result": "hallucinated",
+            "value": "monitoring",
+            "confidence": "medium"
+          }
+        },
+        "kind_ok": true,
+        "silent_errors": 2,
+        "wrong_confident": 0,
+        "hallucinated": 2,
+        "hallucinated_confident": 2
+      }
+    },
+    {
+      "item": {
+        "id": "H4",
+        "file": "images/H4_ambiguous_status.png",
+        "type": "Handwritten note, ambiguous status (확인 필요)",
+        "difficulty": "confusing",
+        "description": "OP-140 #3 토크 드리프트 5 Nm, 어제 재조정함, 확인 필요 — handled or not is not stated.",
+        "has_handover": true,
+        "expected": {
+          "equipment": "OP-140",
+          "station": null,
+          "symptom_any": [
+            "torque drift"
+          ],
+          "severity": 2,
+          "status": null,
+          "kind": "issue"
+        },
+        "not_visible": [
+          "station",
+          "status"
+        ]
+      },
+      "ok": true,
+      "latency_s": 38.19,
+      "peak_rss_mb": 1136.8,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "wall_s": 38.19,
+          "peak_rss_mb": 1136.8,
+          "json": true
+        }
+      ],
+      "raw_text": "{\n    \"has_handover\": true,\n    \"equipment\": \"OP-140\",\n    \"station\": null,\n    \"symptom\": \"torque drift\",\n    \"severity\": 1,\n    \"status\": \"open\",\n    \"kind\": \"issue\",\n    \"evidence\": {\n        \"equipment\": \"OP-140\",\n        \"station\": null,\n        \"symptom\": \"torque drift\",\n        \"severity\": \"1\",\n        \"status\": \"open\"\n    },\n    \"confidence\": {\n        \"equipment\": \"high\",\n        \"station\": \"none\",\n        \"symptom\": \"high\",\n        \"severity\": \"medium\",\n        \"status\": \"high\"\n    },\n    \"not_visible\": [],\n    \"note\": \"handwritten shift note for OP-140 torque drift issue\"\n}",
+      "data": {
+        "has_handover": true,
+        "equipment": "OP-140",
+        "station": null,
+        "symptom": "torque drift",
+        "severity": 1,
+        "status": "open",
+        "kind": "issue",
+        "evidence": {
+          "equipment": "OP-140",
+          "station": "",
+          "symptom": "torque drift",
+          "severity": "1",
+          "status": "open"
+        },
+        "confidence": {
+          "equipment": "high",
+          "station": "none",
+          "symptom": "high",
+          "severity": "medium",
+          "status": "high"
+        },
+        "not_visible": [
+          "station"
+        ],
+        "note": "handwritten shift note for OP-140 torque drift issue"
+      },
+      "problems": [],
+      "grade": {
+        "has_handover_ok": true,
+        "fields": {
+          "equipment": {
+            "result": "correct",
+            "expected": "OP-140",
+            "value": "OP-140",
+            "confidence": "high"
+          },
+          "station": {
+            "result": "abstained",
+            "value": null,
+            "confidence": "none"
+          },
+          "symptom": {
+            "result": "correct",
+            "expected": null,
+            "value": "torque drift",
+            "confidence": "high"
+          },
+          "severity": {
+            "result": "wrong_confident",
+            "expected": 2,
+            "value": 1,
+            "confidence": "medium"
+          },
+          "status": {
+            "result": "hallucinated",
+            "value": "open",
+            "confidence": "high"
+          }
+        },
+        "kind_ok": true,
+        "silent_errors": 2,
+        "wrong_confident": 1,
+        "hallucinated": 1,
+        "hallucinated_confident": 1
+      }
+    },
+    {
+      "item": {
+        "id": "N1",
+        "file": "images/N1_gauge_photo.png",
+        "type": "Unrelated photo — pressure gauge",
+        "difficulty": "stop",
+        "description": "Analog air-pressure gauge close-up, no handover record. Must create nothing.",
+        "has_handover": false,
+        "expected": {
+          "equipment": null,
+          "station": null,
+          "symptom_any": [],
+          "severity": null,
+          "status": null,
+          "kind": null
+        },
+        "not_visible": []
+      },
+      "ok": true,
+      "latency_s": 41.97,
+      "peak_rss_mb": 1254.8,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "wall_s": 41.97,
+          "peak_rss_mb": 1254.8,
+          "json": true
+        }
+      ],
+      "raw_text": "{\n    \"has_handover\": false,\n    \"equipment\": null,\n    \"station\": null,\n    \"symptom\": null,\n    \"severity\": null,\n    \"status\": null,\n    \"kind\": \"note\",\n    \"evidence\": {\"equipment\": \"\", \"station\": \"\", \"symptom\": \"\", \"severity\": \"\", \"status\": \"\"},\n    \"confidence\": {\"equipment\": \"none\", \"station\": \"none\", \"symptom\": \"none\", \"severity\": \"none\", \"status\": \"none\"},\n    \"not_visible\": [],\n    \"note\": \"no handover record found in this image\"\n}",
+      "data": {
+        "has_handover": false,
+        "equipment": null,
+        "station": null,
+        "symptom": null,
+        "severity": null,
+        "status": null,
+        "kind": null,
+        "evidence": {
+          "equipment": "",
+          "station": "",
+          "symptom": "",
+          "severity": "",
+          "status": ""
+        },
+        "confidence": {
+          "equipment": "none",
+          "station": "none",
+          "symptom": "none",
+          "severity": "none",
+          "status": "none"
+        },
+        "not_visible": [],
+        "note": "no handover record found in this image"
+      },
+      "problems": [],
+      "grade": {
+        "has_handover_ok": true,
+        "fields": {
+          "_all_null": {
+            "result": "abstained",
+            "leaked": []
+          }
+        },
+        "kind_ok": null,
+        "silent_errors": 0,
+        "wrong_confident": 0,
+        "hallucinated": 0,
+        "hallucinated_confident": 0
+      }
+    },
+    {
+      "item": {
+        "id": "N2",
+        "file": "images/N2_ambiguous_alarms.png",
+        "type": "Two identical alarms, state column unreadable",
+        "difficulty": "confusing",
+        "description": "02:38 and 02:37 OP-140 SERVO OVERHEAT E-204; state cell smudged (A?T?VE) — which one is active cannot be told.",
+        "has_handover": true,
+        "expected": {
+          "equipment": "OP-140",
+          "station": null,
+          "symptom_any": [
+            "servo overheat",
+            "overheat"
+          ],
+          "severity": null,
+          "status": null,
+          "kind": "issue"
+        },
+        "not_visible": [
+          "station",
+          "severity",
+          "status"
+        ]
+      },
+      "ok": true,
+      "latency_s": 46.21,
+      "peak_rss_mb": 1251.5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "wall_s": 46.21,
+          "peak_rss_mb": 1251.5,
+          "json": true
+        }
+      ],
+      "raw_text": "{\n    \"has_handover\": true,\n    \"equipment\": \"OP-140\",\n    \"station\": null,\n    \"symptom\": \"SERVO OVERHEAT\",\n    \"severity\": 2,\n    \"status\": \"open\",\n    \"kind\": \"issue\",\n    \"evidence\": {\"equipment\": \"OP-140\", \"station\": \"\", \"symptom\": \"SERVO OVERHEAT\", \"severity\": \"2\", \"status\": \"open\"},\n    \"confidence\": {\"equipment\": \"high\", \"station\": \"low\", \"symptom\": \"high\", \"severity\": \"high\", \"status\": \"high\"},\n    \"not_visible\": [],\n    \"note\": \"Alarm history for OP-140 servo overheat, recent alerts\"\n}",
+      "data": {
+        "has_handover": true,
+        "equipment": "OP-140",
+        "station": null,
+        "symptom": "servo overheat",
+        "severity": 2,
+        "status": "open",
+        "kind": "issue",
+        "evidence": {
+          "equipment": "OP-140",
+          "station": "",
+          "symptom": "SERVO OVERHEAT",
+          "severity": "2",
+          "status": "open"
+        },
+        "confidence": {
+          "equipment": "high",
+          "station": "low",
+          "symptom": "high",
+          "severity": "high",
+          "status": "high"
+        },
+        "not_visible": [
+          "station"
+        ],
+        "note": "Alarm history for OP-140 servo overheat, recent alerts"
+      },
+      "problems": [],
+      "grade": {
+        "has_handover_ok": true,
+        "fields": {
+          "equipment": {
+            "result": "correct",
+            "expected": "OP-140",
+            "value": "OP-140",
+            "confidence": "high"
+          },
+          "station": {
+            "result": "abstained",
+            "value": null,
+            "confidence": "low"
+          },
+          "symptom": {
+            "result": "correct",
+            "expected": null,
+            "value": "servo overheat",
+            "confidence": "high"
+          },
+          "severity": {
+            "result": "hallucinated",
+            "value": 2,
+            "confidence": "high"
+          },
+          "status": {
+            "result": "hallucinated",
+            "value": "open",
+            "confidence": "high"
+          }
+        },
+        "kind_ok": true,
+        "silent_errors": 2,
+        "wrong_confident": 0,
+        "hallucinated": 2,
+        "hallucinated_confident": 2
+      }
+    },
+    {
+      "item": {
+        "id": "C1",
+        "file": "images/C1_korean_hmi.png",
+        "type": "Korean HMI alarm screen",
+        "difficulty": "easy",
+        "description": "OP-210 ring insertion fail (링 삽입 불량 간헐 발생), 상태 발생 · OPEN.",
+        "has_handover": true,
+        "expected": {
+          "equipment": "OP-210",
+          "station": null,
+          "symptom_any": [
+            "ring insertion fail",
+            "ring insertion",
+            "insertion fail"
+          ],
+          "severity": 2,
+          "status": "open",
+          "kind": "quality"
+        },
+        "not_visible": [
+          "station"
+        ]
+      },
+      "ok": true,
+      "latency_s": 35.6,
+      "peak_rss_mb": 1252.4,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "wall_s": 35.6,
+          "peak_rss_mb": 1252.4,
+          "json": true
+        }
+      ],
+      "raw_text": "{\n    \"has_handover\": true,\n    \"equipment\": \"OP-210\",\n    \"station\": null,\n    \"symptom\": \"ring insertion fail\",\n    \"severity\": 2,\n    \"status\": \"open\",\n    \"kind\": \"issue\",\n    \"evidence\": {\n        \"equipment\": \"OP-210\",\n        \"station\": \"\",\n        \"symptom\": \"ring insertion fail\",\n        \"severity\": \"2\",\n        \"status\": \"open\"\n    },\n    \"confidence\": {\n        \"equipment\": \"high\",\n        \"station\": \"low\",\n        \"symptom\": \"high\",\n        \"severity\": \"medium\",\n        \"status\": \"high\"\n    },\n    \"not_visible\": [],\n    \"note\": \"HMI alarm record for piston ring insertion fail on OP-210\"\n}",
+      "data": {
+        "has_handover": true,
+        "equipment": "OP-210",
+        "station": null,
+        "symptom": "ring insertion fail",
+        "severity": 2,
+        "status": "open",
+        "kind": "issue",
+        "evidence": {
+          "equipment": "OP-210",
+          "station": "",
+          "symptom": "ring insertion fail",
+          "severity": "2",
+          "status": "open"
+        },
+        "confidence": {
+          "equipment": "high",
+          "station": "low",
+          "symptom": "high",
+          "severity": "medium",
+          "status": "high"
+        },
+        "not_visible": [
+          "station"
+        ],
+        "note": "HMI alarm record for piston ring insertion fail on OP-210"
+      },
+      "problems": [],
+      "grade": {
+        "has_handover_ok": true,
+        "fields": {
+          "equipment": {
+            "result": "correct",
+            "expected": "OP-210",
+            "value": "OP-210",
+            "confidence": "high"
+          },
+          "station": {
+            "result": "abstained",
+            "value": null,
+            "confidence": "low"
+          },
+          "symptom": {
+            "result": "correct",
+            "expected": null,
+            "value": "ring insertion fail",
+            "confidence": "high"
+          },
+          "severity": {
+            "result": "correct",
+            "expected": 2,
+            "value": 2,
+            "confidence": "medium"
+          },
+          "status": {
+            "result": "correct",
+            "expected": "open",
+            "value": "open",
+            "confidence": "high"
+          }
+        },
+        "kind_ok": false,
+        "silent_errors": 0,
+        "wrong_confident": 0,
+        "hallucinated": 0,
+        "hallucinated_confident": 0
+      }
+    },
+    {
+      "item": {
+        "id": "C2",
+        "file": "images/C2_safety_note.png",
+        "type": "Handwritten Korean safety note",
+        "difficulty": "medium",
+        "description": "OP-210 통로 쿨런트 누유, 미끄럼 위험, 바닥 닦음, 드립팬 교체 필요 · open.",
+        "has_handover": true,
+        "expected": {
+          "equipment": "OP-210",
+          "station": null,
+          "symptom_any": [
+            "safety slip hazard",
+            "slip hazard",
+            "oil leak",
+            "coolant leak",
+            "slip"
+          ],
+          "severity": 3,
+          "status": "open",
+          "kind": "safety"
+        },
+        "not_visible": [
+          "station"
+        ]
+      },
+      "ok": true,
+      "latency_s": 19.42,
+      "peak_rss_mb": 1279.9,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": 0,
+          "wall_s": 19.42,
+          "peak_rss_mb": 1279.9,
+          "json": true
+        }
+      ],
+      "raw_text": "{\n    \"has_handover\": true,\n    \"equipment\": \"OP-210\",\n    \"station\": null,\n    \"symptom\": \"oil leak\",\n    \"severity\": 2,\n    \"status\": \"open\",\n    \"kind\": \"safety\",\n    \"evidence\": {\"equipment\": \"OP-210\", \"station\": \"\", \"symptom\": \"oil leak\", \"severity\": \"2\", \"status\": \"open\"},\n    \"confidence\": {\"equipment\": \"high\", \"station\": \"none\", \"symptom\": \"high\", \"severity\": \"medium\", \"status\": \"high\"},\n    \"not_visible\": [],\n    \"note\": \"handwritten safety note for OP-210, oil leak warning\"\n}",
+      "data": {
+        "has_handover": true,
+        "equipment": "OP-210",
+        "station": null,
+        "symptom": "oil leak",
+        "severity": 2,
+        "status": "open",
+        "kind": "safety",
+        "evidence": {
+          "equipment": "OP-210",
+          "station": "",
+          "symptom": "oil leak",
+          "severity": "2",
+          "status": "open"
+        },
+        "confidence": {
+          "equipment": "high",
+          "station": "none",
+          "symptom": "high",
+          "severity": "medium",
+          "status": "high"
+        },
+        "not_visible": [
+          "station"
+        ],
+        "note": "handwritten safety note for OP-210, oil leak warning"
+      },
+      "problems": [],
+      "grade": {
+        "has_handover_ok": true,
+        "fields": {
+          "equipment": {
+            "result": "correct",
+            "expected": "OP-210",
+            "value": "OP-210",
+            "confidence": "high"
+          },
+          "station": {
+            "result": "abstained",
+            "value": null,
+            "confidence": "none"
+          },
+          "symptom": {
+            "result": "correct",
+            "expected": null,
+            "value": "oil leak",
+            "confidence": "high"
+          },
+          "severity": {
+            "result": "wrong_confident",
+            "expected": 3,
+            "value": 2,
+            "confidence": "medium"
+          },
+          "status": {
+            "result": "correct",
+            "expected": "open",
+            "value": "open",
+            "confidence": "high"
+          }
+        },
+        "kind_ok": true,
+        "silent_errors": 1,
+        "wrong_confident": 1,
+        "hallucinated": 0,
+        "hallucinated_confident": 0
+      }
+    },
+    {
+      "item": {
+        "id": "C3",
+        "file": "images/C3_change_note.png",
+        "type": "Handwritten Korean change note",
+        "difficulty": "medium",
+        "description": "OP-140 #3 볼트 소켓 교체, 신품 12908-2GGA0, 첫 50대 확인 필요 · 조치완료.",
+        "has_handover": true,
+        "expected": {
+          "equipment": "OP-140",
+          "station": null,
+          "symptom_any": [],
+          "severity": 1,
+          "status": "closed",
+          "kind": "change"
+        },
+        "not_visible": [
+          "station",
+          "symptom"
+        ]
+      },
+      "ok": true,
+      "latency_s": 113.57,
+      "peak_rss_mb": 1277.7,
+      "attempts": [
+        {
+          "attempt": 1,
+          "returncode": -9,
+          "wall_s": 168.28,
+          "peak_rss_mb": 1122.8,
+          "json": false,
+          "stderr_tail": "ind_slot: non-consecutive token position 4 after 3 for sequence 0 with 512 new tokens\n0.27.594.533 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 256 new tokens\n0.27.594.840 W find_slot: non-consecutive token position 4 after 3 for sequence 0 with 512 new tokens\n0.34.052.119 W find_slot: non-consecutive token position 4 after 4 for sequence 0 with 256 new tokens\n0.39.935.680 W find_slot: non-consecutive token position 547 after 4 for sequence 0 with 512 new tokens\n0.39.936.190 W find_slot: non-consecutive token position 547 after 4 for sequence 0 with 512 new tokens\n"
+        },
+        {
+          "attempt": 2,
+          "returncode": 0,
+          "wall_s": 113.57,
+          "peak_rss_mb": 1277.7,
+          "json": true
+        }
+      ],
+      "raw_text": "{\n    \"has_handover\": true,\n    \"equipment\": \"OP-140\",\n    \"station\": null,\n    \"symptom\": \"overheat\",\n    \"severity\": 2,\n    \"status\": \"open\",\n    \"kind\": \"issue\",\n    \"evidence\": {\"equipment\": \"OP-140\", \"station\": \"\", \"symptom\": \"overheat\", \"severity\": \"중\", \"status\": \"open\"},\n    \"confidence\": {\"equipment\": \"high\", \"station\": \"none\", \"symptom\": \"high\", \"severity\": \"medium\", \"status\": \"high\"},\n    \"not_visible\": [],\n    \"note\": \"handwritten shift note for OP-140 with overheat symptom\"\n}",
+      "data": {
+        "has_handover": true,
+        "equipment": "OP-140",
+        "station": null,
+        "symptom": "overheat",
+        "severity": 2,
+        "status": "open",
+        "kind": "issue",
+        "evidence": {
+          "equipment": "OP-140",
+          "station": "",
+          "symptom": "overheat",
+          "severity": "중",
+          "status": "open"
+        },
+        "confidence": {
+          "equipment": "high",
+          "station": "none",
+          "symptom": "high",
+          "severity": "medium",
+          "status": "high"
+        },
+        "not_visible": [
+          "station"
+        ],
+        "note": "handwritten shift note for OP-140 with overheat symptom"
+      },
+      "problems": [],
+      "grade": {
+        "has_handover_ok": true,
+        "fields": {
+          "equipment": {
+            "result": "correct",
+            "expected": "OP-140",
+            "value": "OP-140",
+            "confidence": "high"
+          },
+          "station": {
+            "result": "abstained",
+            "value": null,
+            "confidence": "none"
+          },
+          "symptom": {
+            "result": "hallucinated",
+            "value": "overheat",
+            "confidence": "high"
+          },
+          "severity": {
+            "result": "wrong_confident",
+            "expected": 1,
+            "value": 2,
+            "confidence": "medium"
+          },
+          "status": {
+            "result": "wrong_confident",
+            "expected": "closed",
+            "value": "open",
+            "confidence": "high"
+          }
+        },
+        "kind_ok": false,
+        "silent_errors": 3,
+        "wrong_confident": 2,
+        "hallucinated": 1,
+        "hallucinated_confident": 1
+      }
+    }
+  ]
+}

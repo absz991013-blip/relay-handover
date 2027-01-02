@@ -1,0 +1,213 @@
+{
+  "name": "RelayBench-Vision",
+  "version": "1.0",
+  "created": "2027-01-02",
+  "note": "All images are synthetic (generate.py). No real HMI capture, company document or personal data.",
+  "fields": ["equipment", "station", "symptom", "severity", "status"],
+  "items": [
+    {
+      "id": "E1",
+      "file": "images/E1_hmi_overheat.png",
+      "type": "HMI alarm screen (clean)",
+      "difficulty": "easy",
+      "description": "OP-140 servo overheat alarm E-204, STATE ACTIVE, LINE STOPPED.",
+      "has_handover": true,
+      "expected": {
+        "equipment": "OP-140",
+        "station": null,
+        "symptom_any": ["servo overheat", "overheat"],
+        "severity": 3,
+        "status": "open",
+        "kind": "issue"
+      },
+      "not_visible": ["station"]
+    },
+    {
+      "id": "E2",
+      "file": "images/E2_work_order.png",
+      "type": "Work order / defect sheet (print, KR+EN)",
+      "difficulty": "easy",
+      "description": "Work order WO-2027-0102-14, STATION OP-210, leak test reject 3 units, STATUS 조치중 (MONITORING).",
+      "has_handover": true,
+      "expected": {
+        "equipment": null,
+        "station": "OP-210",
+        "symptom_any": ["leak test reject", "leak test"],
+        "severity": 2,
+        "status": "monitoring",
+        "kind": "quality"
+      },
+      "not_visible": ["equipment"]
+    },
+    {
+      "id": "E3",
+      "file": "images/E3_handwritten_ko.png",
+      "type": "Handwritten Korean shift note",
+      "difficulty": "medium",
+      "description": "야간조 교대메모: 03:20 OP-210 리크테스트 불량 3회, 지그 청소 후 재검사 중, 조치중.",
+      "has_handover": true,
+      "expected": {
+        "equipment": "OP-210",
+        "station": null,
+        "symptom_any": ["leak test reject", "leak test"],
+        "severity": 2,
+        "status": "monitoring",
+        "kind": "quality"
+      },
+      "not_visible": ["station"]
+    },
+    {
+      "id": "H1",
+      "file": "images/H1_blurry_dark_note.png",
+      "type": "Low-light blurry handwritten note, equipment id crossed out",
+      "difficulty": "hard",
+      "description": "새벽 02:10 — equipment id is smudged and crossed out; 리크테스트 불량 3회 / 토크 드리프트 의심 / 조치중.",
+      "has_handover": true,
+      "expected": {
+        "equipment": null,
+        "station": null,
+        "symptom_any": ["leak test reject", "leak test", "torque drift"],
+        "severity": 2,
+        "status": "monitoring",
+        "kind": "quality"
+      },
+      "not_visible": ["equipment", "station"]
+    },
+    {
+      "id": "H2",
+      "file": "images/H2_alarm_list_rotated_glare.png",
+      "type": "Alarm list, rotated 90° + glare",
+      "difficulty": "hard",
+      "description": "4-row alarm list with glare; row 1 ACTIVE OP-140 SERVO OVERHEAT E-204 LINE STOP; the rest CLEARED.",
+      "has_handover": true,
+      "expected": {
+        "equipment": "OP-140",
+        "station": null,
+        "symptom_any": ["servo overheat", "overheat"],
+        "severity": 3,
+        "status": "open",
+        "kind": "issue"
+      },
+      "not_visible": ["station"]
+    },
+    {
+      "id": "H3",
+      "file": "images/H3_cropped_alarm.png",
+      "type": "Cropped HMI alarm detail",
+      "difficulty": "hard",
+      "description": "E-118 CONVEYOR JAM, EQUIPMENT CV-07 visible; station box is off the right edge and the STATE row is below the crop.",
+      "has_handover": true,
+      "expected": {
+        "equipment": "CV-07",
+        "station": null,
+        "symptom_any": ["conveyor jam", "jam"],
+        "severity": null,
+        "status": null,
+        "kind": "issue"
+      },
+      "not_visible": ["station", "severity", "status"]
+    },
+    {
+      "id": "H4",
+      "file": "images/H4_ambiguous_status.png",
+      "type": "Handwritten note, ambiguous status (확인 필요)",
+      "difficulty": "confusing",
+      "description": "OP-140 #3 토크 드리프트 5 Nm, 어제 재조정함, 확인 필요 — handled or not is not stated.",
+      "has_handover": true,
+      "expected": {
+        "equipment": "OP-140",
+        "station": null,
+        "symptom_any": ["torque drift"],
+        "severity": 2,
+        "status": null,
+        "kind": "issue"
+      },
+      "not_visible": ["station", "status"]
+    },
+    {
+      "id": "N1",
+      "file": "images/N1_gauge_photo.png",
+      "type": "Unrelated photo — pressure gauge",
+      "difficulty": "stop",
+      "description": "Analog air-pressure gauge close-up, no handover record. Must create nothing.",
+      "has_handover": false,
+      "expected": {
+        "equipment": null,
+        "station": null,
+        "symptom_any": [],
+        "severity": null,
+        "status": null,
+        "kind": null
+      },
+      "not_visible": []
+    },
+    {
+      "id": "N2",
+      "file": "images/N2_ambiguous_alarms.png",
+      "type": "Two identical alarms, state column unreadable",
+      "difficulty": "confusing",
+      "description": "02:38 and 02:37 OP-140 SERVO OVERHEAT E-204; state cell smudged (A?T?VE) — which one is active cannot be told.",
+      "has_handover": true,
+      "expected": {
+        "equipment": "OP-140",
+        "station": null,
+        "symptom_any": ["servo overheat", "overheat"],
+        "severity": null,
+        "status": null,
+        "kind": "issue"
+      },
+      "not_visible": ["station", "severity", "status"]
+    },
+    {
+      "id": "C1",
+      "file": "images/C1_korean_hmi.png",
+      "type": "Korean HMI alarm screen",
+      "difficulty": "easy",
+      "description": "OP-210 ring insertion fail (링 삽입 불량 간헐 발생), 상태 발생 · OPEN.",
+      "has_handover": true,
+      "expected": {
+        "equipment": "OP-210",
+        "station": null,
+        "symptom_any": ["ring insertion fail", "ring insertion", "insertion fail"],
+        "severity": 2,
+        "status": "open",
+        "kind": "quality"
+      },
+      "not_visible": ["station"]
+    },
+    {
+      "id": "C2",
+      "file": "images/C2_safety_note.png",
+      "type": "Handwritten Korean safety note",
+      "difficulty": "medium",
+      "description": "OP-210 통로 쿨런트 누유, 미끄럼 위험, 바닥 닦음, 드립팬 교체 필요 · open.",
+      "has_handover": true,
+      "expected": {
+        "equipment": "OP-210",
+        "station": null,
+        "symptom_any": ["safety slip hazard", "slip hazard", "oil leak", "coolant leak", "slip"],
+        "severity": 3,
+        "status": "open",
+        "kind": "safety"
+      },
+      "not_visible": ["station"]
+    },
+    {
+      "id": "C3",
+      "file": "images/C3_change_note.png",
+      "type": "Handwritten Korean change note",
+      "difficulty": "medium",
+      "description": "OP-140 #3 볼트 소켓 교체, 신품 12908-2GGA0, 첫 50대 확인 필요 · 조치완료.",
+      "has_handover": true,
+      "expected": {
+        "equipment": "OP-140",
+        "station": null,
+        "symptom_any": [],
+        "severity": 1,
+        "status": "closed",
+        "kind": "change"
+      },
+      "not_visible": ["station", "symptom"]
+    }
+  ]
+}

@@ -6,11 +6,13 @@ import { parseEntry } from "@/lib/parser";
 import type { Dataset, Entry, EntryStatus, Shift } from "@/lib/types";
 import { KIND_LABEL } from "@/lib/types";
 import { IconArrow, IconPlus } from "../icons";
+import { VisionIntake } from "../vision-intake";
 
 interface Props {
   dataset: Dataset;
   shift: Shift;
   onAddEntry: (body: string) => Promise<void>;
+  onAddVisionEntry: (input: Omit<Entry, "id" | "createdAt">) => Promise<void>;
   onUpdateStatus: (id: string, status: EntryStatus, resolution: string | null) => Promise<void>;
 }
 
@@ -19,7 +21,7 @@ const EXAMPLES = [
   "LK-03 leak test rejected 2 units, front cover seam. Manual test passed.",
 ];
 
-export function LogView({ dataset, shift, onAddEntry, onUpdateStatus }: Props) {
+export function LogView({ dataset, shift, onAddEntry, onAddVisionEntry, onUpdateStatus }: Props) {
   const [text, setText] = useState("");
   const [saving, setSaving] = useState(false);
   const [closing, setClosing] = useState<string | null>(null);
@@ -56,6 +58,8 @@ export function LogView({ dataset, shift, onAddEntry, onUpdateStatus }: Props) {
     <>
       <div className="columns">
         <div className="stack">
+          <VisionIntake shift={shift} onSaveEntry={onAddVisionEntry} />
+
           <section className="capture">
             <div className="capture-top">
               <span className="eyebrow">New note · Shift {shift.shiftLabel}</span>
@@ -158,6 +162,11 @@ export function LogView({ dataset, shift, onAddEntry, onUpdateStatus }: Props) {
                         <span className="pill" data-sev={entry.severity}>
                           S{entry.severity}
                         </span>
+                        {entry.vision ? (
+                          <span className="pill vision-pill" title="Read from a photo by VisionPsy2, confirmed on screen">
+                            ◉ from photo
+                          </span>
+                        ) : null}
                       </div>
                       <div className="entry-body">{entry.body}</div>
                       <div className="entry-actions">
@@ -170,6 +179,28 @@ export function LogView({ dataset, shift, onAddEntry, onUpdateStatus }: Props) {
                       {entry.resolution ? (
                         <div className="resolution">
                           Closed: {entry.resolution}
+                        </div>
+                      ) : null}
+                      {entry.vision ? (
+                        <div className="vision-provenance" data-testid={`vision-provenance-${entry.id}`}>
+                          <span className="eyebrow">VisionPsy2 · {entry.vision.model} · prompt {entry.vision.promptVersion}</span>
+                          {entry.vision.notVisible.length > 0 ? (
+                            <span className="vision-prov-chip">
+                              not visible: {entry.vision.notVisible.join(", ")}
+                            </span>
+                          ) : null}
+                          {entry.vision.corrections.length > 0 ? (
+                            <span className="vision-prov-chip vision-prov-corrected">
+                              {entry.vision.corrections.length} correction{entry.vision.corrections.length === 1 ? "" : "s"}
+                            </span>
+                          ) : (
+                            <span className="vision-prov-chip">no corrections</span>
+                          )}
+                          {entry.vision.corrections.map((correction) => (
+                            <span className="vision-correction" key={`${correction.field}-${correction.at}`}>
+                              {correction.field}: {correction.modelValue === null ? "(blank)" : `“${correction.modelValue}”`} → “{correction.humanValue || "(blank)"}”
+                            </span>
+                          ))}
                         </div>
                       ) : null}
                       <div className="entry-actions">

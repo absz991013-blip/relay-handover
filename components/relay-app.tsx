@@ -5,7 +5,7 @@ import { buildBrief } from "@/lib/brief";
 import { backend, backendConfigured } from "@/lib/backend";
 import { currentLabel, DEMO_AREA } from "@/lib/seed";
 import { CloudRepo, LocalRepo, type Repo } from "@/lib/store";
-import type { Dataset, EntryStatus, Shift } from "@/lib/types";
+import type { Dataset, Entry, EntryStatus, Shift } from "@/lib/types";
 import { AuthModal } from "./auth-modal";
 import { HistoryView } from "./views/history";
 import { LogView } from "./views/log";
@@ -131,6 +131,21 @@ export default function RelayApp() {
       showToast(`Logged ${now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · parsed on device`);
     },
     [dataset, repo, shiftId, showToast],
+  );
+
+  // Vision Intake: the review is already locked behind human confirmation before this runs.
+  const addVisionEntry = useCallback(
+    async (input: Omit<Entry, "id" | "createdAt">) => {
+      if (!repo) return;
+      const entry = await repo.addEntry(input);
+      setDataset((current) =>
+        current ? { ...current, entries: [...current.entries, entry] } : current,
+      );
+      showToast(
+        `Logged ${new Date(entry.occurredAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · read from photo, confirmed on screen`,
+      );
+    },
+    [repo, showToast],
   );
 
   const updateStatus = useCallback(
@@ -278,7 +293,13 @@ export default function RelayApp() {
             />
           )}
           {tab === "log" && latestShift && (
-            <LogView dataset={dataset} shift={latestShift} onAddEntry={addEntry} onUpdateStatus={updateStatus} />
+            <LogView
+              dataset={dataset}
+              shift={latestShift}
+              onAddEntry={addEntry}
+              onAddVisionEntry={addVisionEntry}
+              onUpdateStatus={updateStatus}
+            />
           )}
           {tab === "patterns" && <PatternsView dataset={dataset} onOpenLog={() => setTab("log")} />}
           {tab === "history" && (

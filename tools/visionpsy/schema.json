@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/absz991013-blip/relay-handover/tools/visionpsy/schema.json",
+  "title": "Relay Vision Intake extraction (prompt v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "has_handover",
+    "equipment",
+    "station",
+    "symptom",
+    "severity",
+    "status",
+    "kind",
+    "evidence",
+    "confidence",
+    "not_visible",
+    "note"
+  ],
+  "properties": {
+    "has_handover": { "type": "boolean" },
+    "equipment": { "type": ["string", "null"], "description": "Machine or process id exactly as printed, e.g. OP-140, CV-07" },
+    "station": { "type": ["string", "null"], "description": "Only when the image explicitly labels a station/공정" },
+    "symptom": { "type": ["string", "null"], "description": "Short lower-case English label of the problem" },
+    "severity": { "type": ["integer", "null"], "enum": [1, 2, 3, null] },
+    "status": { "type": ["string", "null"], "enum": ["open", "monitoring", "closed", null] },
+    "kind": { "type": ["string", "null"], "enum": ["issue", "change", "safety", "quality", "note", null] },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["equipment", "station", "symptom", "severity", "status"],
+      "properties": {
+        "equipment": { "type": "string", "maxLength": 200 },
+        "station": { "type": "string", "maxLength": 200 },
+        "symptom": { "type": "string", "maxLength": 200 },
+        "severity": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["equipment", "station", "symptom", "severity", "status"],
+      "properties": {
+        "equipment": { "$ref": "#/$defs/confidence" },
+        "station": { "$ref": "#/$defs/confidence" },
+        "symptom": { "$ref": "#/$defs/confidence" },
+        "severity": { "$ref": "#/$defs/confidence" },
+        "status": { "$ref": "#/$defs/confidence" }
+      }
+    },
+    "not_visible": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["equipment", "station", "symptom", "severity", "status"] },
+      "uniqueItems": true
+    },
+    "note": { "type": "string", "maxLength": 240 }
+  },
+  "$defs": {
+    "confidence": { "type": "string", "enum": ["high", "medium", "low", "none"] }
+  }
+}
